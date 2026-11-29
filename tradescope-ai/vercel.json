@@ -1,5 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "regions": ["icn1"]
+  "regions": ["icn1"],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "tradescope-ai-six.vercel.app" }],
+      "destination": "https://trade.xn--3e0b707e/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "tradescope-ai-sssmario-4950s-projects.vercel.app" }],
+      "destination": "https://trade.xn--3e0b707e/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "tradescope-ai-git-main-sssmario-4950s-projects.vercel.app" }],
+      "destination": "https://trade.xn--3e0b707e/:path*",
+      "permanent": true
+    }
+  ]
 }

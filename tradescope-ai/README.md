@@ -4,7 +4,7 @@
 > 전 세계 무역을 질문 하나로 다루는 것을 목표로 하며, 초기 프로토타입은 **첫 번째 노선인 대한민국 ↔ 필리핀**에 집중합니다(다음 노선: 아세안·RCEP 국가 확장 예정).
 > 로그인 없이 루트 URL(`/`)에 접속하는 즉시 검색창과 대시보드가 나타나는 **Zero-Login MVP**입니다.
 >
-> **메인 사이트: [https://trade.한국](https://trade.xn--3e0b707e)** (Hostinger 웹 호스팅, 배포 = `bash scripts/deploy-hostinger-web.sh`, [5. C-0](#c-0-hostinger-웹-호스팅--trade한국-메인-사이트)). Vercel(`tradescope-ai-six.vercel.app`)은 미리보기용으로 남아 있습니다.
+> **메인 사이트: [https://trade.한국](https://trade.xn--3e0b707e)** (Hostinger 웹 호스팅, 배포 = `bash scripts/deploy-hostinger-web.sh`, [5. C-0](#c-0-hostinger-웹-호스팅--trade한국-메인-사이트)). 예전 Vercel 주소(`tradescope-ai-six.vercel.app`와 프로젝트 별칭)는 같은 경로·쿼리로 trade.한국에 301 리다이렉트하고, 배포별 미리보기 URL(`tradescope-<id>-….vercel.app`)은 그대로 열립니다.
 
 질문 한 줄(예: *"필리핀 세부에서 생산한 바나나칩을 한국에 수입할 때 관세와 절차는?"*)로 실제 무역 순서를 따르는 **7단계 거래 진행 가이드**를 만들고, 직접 하기 어려운 서류는 **현지 전문가에게 맡기고**, 선적 후에는 **컨테이너·통관 추적**으로 인도까지 확인합니다.
 
@@ -328,7 +328,7 @@ curl -s -X POST http://localhost:3000/api/analyze \
    - 관리자 화면을 쓰려면 `ADMIN_PASSWORD`와 `ADMIN_SECRET`(32자 이상)을 넣고, **Storage → Upstash for Redis**를 연결하세요. 연결해야 관리자 저장값·전문가 요청·로그아웃 기록·측정 합계가 배포와 재시작 뒤에도 남습니다
 5. Settings → Domains에서 도메인 추가 → 안내되는 DNS 레코드(A `76.76.21.21` 또는 CNAME `cname.vercel-dns.com`)를 도메인 업체에 등록
 
-`tradescope-ai/vercel.json`이 서버 함수를 서울 리전(`icn1`)으로 고정합니다. 공식 데이터는 빌드에 포함된 스냅샷(`src/data/official/snapshot.json`)을 쓰므로, Vercel에는 데이터용 키가 필요 없습니다. 갱신은 주간 GitHub Actions PR → 머지 → 자동 재배포 순서로 이루어집니다.
+`tradescope-ai/vercel.json`이 서버 함수를 서울 리전(`icn1`)으로 고정하고, 프로덕션 별칭(`tradescope-ai-six.vercel.app` 등 3개)을 메인 사이트 `https://trade.xn--3e0b707e`로 리다이렉트합니다(배포별 URL은 제외). 다른 프로젝트·도메인으로 옮길 때는 이 `redirects`를 지우거나 바꾸세요. 공식 데이터는 빌드에 포함된 스냅샷(`src/data/official/snapshot.json`)을 쓰므로, Vercel에는 데이터용 키가 필요 없습니다. 갱신은 주간 GitHub Actions PR → 머지 → 자동 재배포 순서로 이루어집니다.
 
 CLI로 배포하려면: `npx vercel@latest --cwd tradescope-ai --prod` (Vercel 로그인 또는 `VERCEL_TOKEN` 필요)
 
