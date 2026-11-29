@@ -3,7 +3,7 @@
   "sources": {
     "comtrade": {
       "status": "ok",
-      "fetchedAt": "2026-11-26T16:42:14.383Z",
+      "fetchedAt": "2026-11-29T15:02:50.290Z",
       "endpoint": "comtradeapi.un.org/public/v1/preview (keyless)",
       "years": [
         2023,
@@ -13,13 +13,16 @@
       "errors": []
     },
     "wits": {
-      "status": "ok",
-      "fetchedAt": "2026-11-26T16:43:47.456Z",
+      "status": "partial",
+      "fetchedAt": "2026-11-29T15:21:36.748Z",
       "endpoint": "wits.worldbank.org/API/V1/SDMX (TRAINS, MFN + PREF, HS6)",
-      "errors": [],
+      "errors": [
+        "banana-chips 410/200899: no record (kept previous)",
+        "banana-chips 410/080390: no record (kept previous)",
+        "pref banana-chips 410←608/200899: request failed (2025:timeout)",
+        "pref dried-mango 410←608/200899: request failed (2025:timeout)"
+      ],
       "missing": [
-        "pref banana-chips 410←608/200899: not published in TRAINS",
-        "pref dried-mango 410←608/200899: not published in TRAINS",
         "pref coconut-oil 410←608/151319: not published in TRAINS"
       ]
     },
@@ -29,12 +32,13 @@
     },
     "links": {
       "status": "ok",
-      "fetchedAt": "2026-11-27T12:04:34.889Z",
+      "fetchedAt": "2026-11-29T15:31:39.537Z",
       "counts": {
-        "ok": 90,
-        "protected": 13,
+        "ok": 92,
+        "protected": 11,
+        "broken": 2,
         "unavailable": 2,
-        "unreachable": 4
+        "unreachable": 5
       },
       "note": "protected = site answered but blocks automated clients (401/403/429); unavailable = server error (5xx, may be bot protection or downtime); unreachable = no answer from the checker network. A link that answered within the last 60 days keeps that check while it is unreachable."
     },
@@ -45,16 +49,16 @@
     },
     "kcci": {
       "status": "ok",
-      "fetchedAt": "2026-11-27T10:48:52.694Z"
+      "fetchedAt": "2026-11-29T15:21:36.977Z"
     },
     "psa": {
       "status": "ok",
-      "fetchedAt": "2026-11-27T11:37:35.090Z",
+      "fetchedAt": "2026-11-29T15:21:53.556Z",
       "errors": []
     },
     "laws": {
       "status": "ok",
-      "fetchedAt": "2026-11-29T13:42:49.545Z",
+      "fetchedAt": "2026-11-29T15:25:40.191Z",
       "counts": {
         "matched": 26,
         "entries": 26
@@ -63,7 +67,7 @@
     },
     "registers": {
       "status": "ok",
-      "fetchedAt": "2026-11-29T14:17:51.150Z",
+      "fetchedAt": "2026-11-29T15:31:04.253Z",
       "counts": {
         "fda": 19,
         "fdaSpecs": 19,
@@ -74,7 +78,7 @@
     },
     "schedules": {
       "status": "ok",
-      "fetchedAt": "2026-11-29T13:57:00.347Z",
+      "fetchedAt": "2026-11-29T15:31:14.433Z",
       "counts": {
         "matched": 3,
         "lanes": 3
@@ -100,7 +104,7 @@
             "value": 4443236
           }
         ],
-        "fetchedAt": "2026-11-26T16:41:45.460Z",
+        "fetchedAt": "2026-11-29T15:01:29.945Z",
         "unitValue": {
           "year": 2025,
           "usdPerKg": 2.53,
@@ -169,7 +173,7 @@
             "share": 3.6
           },
           "source": "UN Comtrade · reporter 410 · partner World · flow M · HS 200899 · 2025",
-          "fetchedAt": "2026-11-26T16:41:45.460Z"
+          "fetchedAt": "2026-11-29T15:01:29.945Z"
         }
       },
       "dried-mango": {
@@ -188,7 +192,7 @@
             "value": 94228
           }
         ],
-        "fetchedAt": "2026-11-26T16:41:45.460Z",
+        "fetchedAt": "2026-11-29T15:01:30.057Z",
         "unitValue": {
           "year": 2025,
           "usdPerKg": 3.95,
@@ -257,7 +261,7 @@
             "share": 0.1
           },
           "source": "UN Comtrade · reporter 410 · partner World · flow M · HS 080450 · 2025",
-          "fetchedAt": "2026-11-26T16:41:45.460Z"
+          "fetchedAt": "2026-11-29T15:01:30.057Z"
         }
       },
       "coconut-oil": {
@@ -276,7 +280,7 @@
             "value": 59692272
           }
         ],
-        "fetchedAt": "2026-11-26T16:41:45.460Z",
+        "fetchedAt": "2026-11-29T15:01:30.057Z",
         "unitValue": {
           "year": 2025,
           "usdPerKg": 2.4,
@@ -345,7 +349,7 @@
             "share": 53.2
           },
           "source": "UN Comtrade · reporter 410 · partner World · flow M · HS 151319 · 2025",
-          "fetchedAt": "2026-11-26T16:41:45.460Z"
+          "fetchedAt": "2026-11-29T15:01:30.057Z"
         }
       },
       "seasoned-laver": {
@@ -364,7 +368,7 @@
             "value": 25485620
           }
         ],
-        "fetchedAt": "2026-11-26T16:41:45.460Z",
+        "fetchedAt": "2026-11-29T15:01:30.057Z",
         "unitValue": {
           "year": 2025,
           "usdPerKg": 26.85,
@@ -433,7 +437,7 @@
             "share": 55.8
           },
           "source": "UN Comtrade · reporter 608 · partner World · flow M · HS 200899 · 2025",
-          "fetchedAt": "2026-11-26T16:41:45.460Z"
+          "fetchedAt": "2026-11-29T15:01:30.057Z"
         }
       },
       "k-beauty": {
@@ -452,7 +456,7 @@
             "value": 88720265
           }
         ],
-        "fetchedAt": "2026-11-26T16:41:45.461Z",
+        "fetchedAt": "2026-11-29T15:01:30.057Z",
         "unitValue": {
           "year": 2025,
           "usdPerKg": 18.08,
@@ -521,7 +525,7 @@
             "share": 16.9
           },
           "source": "UN Comtrade · reporter 608 · partner World · flow M · HS 330499 · 2025",
-          "fetchedAt": "2026-11-26T16:41:45.461Z"
+          "fetchedAt": "2026-11-29T15:01:30.057Z"
         }
       },
       "instant-ramen": {
@@ -540,7 +544,7 @@
             "value": 63156629
           }
         ],
-        "fetchedAt": "2026-11-26T16:41:45.461Z",
+        "fetchedAt": "2026-11-29T15:01:30.057Z",
         "unitValue": {
           "year": 2025,
           "usdPerKg": 4.22,
@@ -609,7 +613,7 @@
             "share": 31.5
           },
           "source": "UN Comtrade · reporter 608 · partner World · flow M · HS 190230 · 2025",
-          "fetchedAt": "2026-11-26T16:41:45.461Z"
+          "fetchedAt": "2026-11-29T15:01:30.057Z"
         }
       },
       "smart-building": {
@@ -628,7 +632,7 @@
             "value": 232021
           }
         ],
-        "fetchedAt": "2026-11-26T16:41:45.461Z",
+        "fetchedAt": "2026-11-29T15:01:30.057Z",
         "unitValue": {
           "year": 2025,
           "usdPerKg": 13.01,
@@ -697,7 +701,7 @@
             "share": 0.9
           },
           "source": "UN Comtrade · reporter 608 · partner World · flow M · HS 830140 · 2025",
-          "fetchedAt": "2026-11-26T16:41:45.461Z"
+          "fetchedAt": "2026-11-29T15:01:30.057Z"
         }
       }
     },
@@ -942,550 +946,565 @@
     "https://www.foodsafetykorea.go.kr": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:09.142Z"
-    },
-    "https://www.kmf.or.kr": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:09.674Z"
-    },
-    "https://cert.korcham.net": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:10.810Z"
-    },
-    "https://unipass.customs.go.kr": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:10.863Z"
-    },
-    "https://www.fda.gov.ph": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:11.053Z"
-    },
-    "https://verification.fda.gov.ph": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:11.649Z"
+      "checkedAt": "2026-11-29T15:31:18.346Z"
     },
     "https://impfood.mfds.go.kr": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:11.721Z"
+      "checkedAt": "2026-11-29T15:31:19.237Z"
     },
-    "https://www.mfds.go.kr": {
+    "https://cert.korcham.net": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:11.750Z"
-    },
-    "https://customs.gov.ph": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:11.941Z"
-    },
-    "https://ntc.gov.ph": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:12.208Z"
-    },
-    "https://ncmf.gov.ph": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:12.636Z"
-    },
-    "https://bfp.gov.ph": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:12.720Z"
-    },
-    "https://bps.dti.gov.ph": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:12.829Z"
-    },
-    "https://www.da.gov.ph": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:13.394Z"
-    },
-    "https://finder.tariffcommission.gov.ph/akfta": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:13.637Z"
-    },
-    "https://finder.tariffcommission.gov.ph/phkrfta": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:13.700Z"
-    },
-    "https://finder.tariffcommission.gov.ph/rcep": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:13.705Z"
-    },
-    "https://sialparis.com/EXHIBITORS-2024/exhibitor/SEE-S-INTERNATIONAL-FOOD-MANUFACTURING-CORP": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:13.923Z"
-    },
-    "https://freshcocebu.com": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:14.021Z"
-    },
-    "https://nutrada.com/suppliers/four-seasons-fruits-corp": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:14.366Z"
-    },
-    "https://comtradeplus.un.org": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:14.935Z"
-    },
-    "https://www.dti.gov.ph/regions/mimaropa/mimaropa-success-stories/success-story-decades-success-banana-chips/": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:14.985Z"
-    },
-    "https://www.costco.co.kr": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:15.182Z"
-    },
-    "https://www.kurly.com": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:15.734Z"
-    },
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000072": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:16.155Z"
-    },
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000224": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:16.158Z"
-    },
-    "https://www.kita.net": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:16.422Z"
-    },
-    "https://emart.ssg.com": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:16.459Z"
-    },
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001087": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:16.747Z"
-    },
-    "https://www.franklinbaker.com": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:16.899Z"
-    },
-    "https://7dfoods.com": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:17.112Z"
-    },
-    "https://www.qia.go.kr": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:17.184Z"
-    },
-    "https://www.peterpaul.com.ph": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:17.244Z"
-    },
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000895": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:17.494Z"
-    },
-    "https://www.cjfreshway.com": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:17.509Z"
-    },
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001508": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:17.597Z"
-    },
-    "https://smmarkets.ph": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:17.756Z"
-    },
-    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=599": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:18.269Z"
-    },
-    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=659": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:18.742Z"
-    },
-    "https://www.metroretail.com.ph": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:19.341Z"
-    },
-    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=629": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:19.414Z"
-    },
-    "https://www.kolmar.co.kr": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:19.424Z"
-    },
-    "https://pkorientaltrading.odoo.com": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:19.589Z"
-    },
-    "https://www.watsons.com.ph": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:19.716Z"
-    },
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260409003126": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:19.798Z"
-    },
-    "https://www.cosmax.com": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:20.072Z"
+      "checkedAt": "2026-11-29T15:31:19.654Z"
     },
     "https://www.customs.go.kr/ftaportalkor": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:01:20.367Z"
+      "checkedAt": "2026-11-29T15:31:20.143Z"
     },
-    "https://www.robinsonsretail.com.ph": {
-      "status": 503,
-      "state": "unavailable",
-      "checkedAt": "2026-11-27T12:04:20.354Z"
-    },
-    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=646": {
+    "https://www.kmf.or.kr": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:20.420Z"
+      "checkedAt": "2026-11-29T15:31:20.318Z"
     },
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001208": {
+    "https://www.fda.gov.ph": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:20.371Z"
+    },
+    "https://www.mfds.go.kr": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:20.654Z"
+      "checkedAt": "2026-11-29T15:31:20.778Z"
     },
-    "https://www.landers.ph": {
+    "https://verification.fda.gov.ph": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:20.736Z"
+      "checkedAt": "2026-11-29T15:31:21.416Z"
     },
-    "https://www.sgfood.co.kr": {
+    "https://ncmf.gov.ph": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:22.008Z"
+    },
+    "https://customs.gov.ph": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:20.910Z"
+      "checkedAt": "2026-11-29T15:31:22.391Z"
     },
-    "https://www.wilcon.com.ph": {
+    "https://bps.dti.gov.ph": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:20.925Z"
+      "checkedAt": "2026-11-29T15:31:22.512Z"
     },
-    "https://smdc.com": {
+    "https://ntc.gov.ph": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:22.596Z"
+    },
+    "https://www.da.gov.ph": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:21.119Z"
+      "checkedAt": "2026-11-29T15:31:22.638Z"
     },
-    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=665": {
+    "https://bfp.gov.ph": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:22.690Z"
+    },
+    "https://unipass.customs.go.kr": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:21.616Z"
+      "checkedAt": "2026-11-29T15:31:22.835Z"
     },
-    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=112": {
+    "https://finder.tariffcommission.gov.ph/akfta": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:21.824Z"
+      "checkedAt": "2026-11-29T15:31:22.889Z"
     },
-    "https://ayalaland.com": {
+    "https://finder.tariffcommission.gov.ph/phkrfta": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:22.035Z"
+      "checkedAt": "2026-11-29T15:31:22.904Z"
+    },
+    "https://finder.tariffcommission.gov.ph/rcep": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:22.964Z"
+    },
+    "https://sialparis.com/EXHIBITORS-2024/exhibitor/SEE-S-INTERNATIONAL-FOOD-MANUFACTURING-CORP": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:23.107Z"
+    },
+    "https://www.kita.net": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:23.179Z"
+    },
+    "https://www.kurly.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:23.551Z"
+    },
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000224": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:23.666Z"
+    },
+    "https://www.costco.co.kr": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:23.738Z"
+    },
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000072": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:23.768Z"
+    },
+    "https://www.qia.go.kr": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:23.873Z"
+    },
+    "https://emart.ssg.com": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:23.995Z"
+    },
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001087": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.050Z"
+    },
+    "https://7dfoods.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.238Z"
+    },
+    "https://nutrada.com/suppliers/four-seasons-fruits-corp": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.299Z"
+    },
+    "https://www.cjfreshway.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.347Z"
+    },
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000895": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.419Z"
+    },
+    "https://www.dti.gov.ph/regions/mimaropa/mimaropa-success-stories/success-story-decades-success-banana-chips/": {
+      "status": 404,
+      "state": "broken",
+      "checkedAt": "2026-11-29T15:31:24.467Z"
+    },
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001508": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.538Z"
+    },
+    "https://www.kolmar.co.kr": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.632Z"
+    },
+    "https://smmarkets.ph": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.799Z"
+    },
+    "https://www.franklinbaker.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:24.812Z"
+    },
+    "https://www.peterpaul.com.ph": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.037Z"
+    },
+    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=599": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.044Z"
     },
     "https://www.puregold.com.ph": {
       "status": 503,
       "state": "unavailable",
       "checkedAt": "2026-11-27T12:04:22.091Z"
     },
+    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=659": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.420Z"
+    },
+    "https://www.metroretail.com.ph": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.435Z"
+    },
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260409003126": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.503Z"
+    },
+    "https://www.sgfood.co.kr": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.620Z"
+    },
+    "https://freshcocebu.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.683Z"
+    },
+    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=629": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.712Z"
+    },
+    "https://www.cosmax.com": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:25.792Z"
+    },
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001208": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:25.864Z"
+    },
+    "https://www.robinsonsretail.com.ph": {
+      "status": 503,
+      "state": "unavailable",
+      "checkedAt": "2026-11-29T15:31:25.903Z"
+    },
+    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=646": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.004Z"
+    },
+    "https://www.watsons.com.ph": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.039Z"
+    },
+    "https://comtradeplus.un.org": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.049Z"
+    },
+    "https://www.landers.ph": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:26.087Z"
+    },
+    "https://pkorientaltrading.odoo.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.155Z"
+    },
+    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=665": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.402Z"
+    },
+    "https://smdc.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.434Z"
+    },
+    "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=112": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.686Z"
+    },
+    "https://ayalaland.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:26.792Z"
+    },
     "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=180": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:22.506Z"
+      "checkedAt": "2026-11-29T15:31:26.946Z"
     },
     "https://www.snrshopping.com": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:22.518Z"
-    },
-    "https://www.acehardware.ph": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:22.762Z"
+      "checkedAt": "2026-11-29T15:31:27.036Z"
     },
     "https://www.lxhausys.com": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:23.002Z"
-    },
-    "https://wits.worldbank.org/witsapiintro.aspx": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:23.193Z"
+      "checkedAt": "2026-11-29T15:31:27.159Z"
     },
     "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002161": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:23.278Z"
+      "checkedAt": "2026-11-29T15:31:27.220Z"
     },
-    "https://www.cwhomedepot.com": {
+    "https://www.acehardware.ph": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:23.301Z"
+      "checkedAt": "2026-11-29T15:31:27.237Z"
     },
-    "https://fdi.com.ph": {
+    "https://wits.worldbank.org/witsapiintro.aspx": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:23.639Z"
-    },
-    "https://comtradedeveloper.un.org": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:23.728Z"
-    },
-    "https://rulings.cbp.gov": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:24.089Z"
-    },
-    "https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:24.578Z"
-    },
-    "https://www.data.go.kr/data/15101230/openapi.do": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:24.827Z"
-    },
-    "https://www.law.go.kr/법령/자유무역협정의이행을위한관세법의특례에관한법률시행령": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:25.053Z"
-    },
-    "https://unipass.customs.go.kr/csp/index.do?tgMenuId=MYC_MNU_00000337": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:25.201Z"
-    },
-    "https://www.law.go.kr": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:25.431Z"
+      "checkedAt": "2026-11-29T15:31:27.569Z"
     },
     "https://www.data.go.kr/data/15100475/openapi.do": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:25.674Z"
+      "checkedAt": "2026-11-29T15:31:27.953Z"
     },
-    "https://edge.pse.com.ph/": {
+    "https://www.data.go.kr/data/15101230/openapi.do": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:25.879Z"
+      "checkedAt": "2026-11-29T15:31:28.335Z"
+    },
+    "https://www.cwhomedepot.com": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:28.369Z"
+    },
+    "https://fdi.com.ph": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:28.602Z"
+    },
+    "https://www.wilcon.com.ph": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:28.620Z"
+    },
+    "https://unipass.customs.go.kr/csp/index.do?tgMenuId=MYC_MNU_00000337": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:28.767Z"
+    },
+    "https://rulings.cbp.gov": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:28.930Z"
+    },
+    "https://www.law.go.kr/법령/자유무역협정의이행을위한관세법의특례에관한법률시행령": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:28.935Z"
     },
     "https://dart.fss.or.kr": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:25.970Z"
+      "checkedAt": "2026-11-29T15:31:29.009Z"
+    },
+    "https://www.law.go.kr": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:29.021Z"
     },
     "https://unipass.customs.go.kr/csp/index.do?tgMenuId=MYC_MNU_00000148": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:26.188Z"
-    },
-    "https://openstat.psa.gov.ph": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:26.345Z"
-    },
-    "https://www.one-line.com/en/service-maps": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:26.877Z"
+      "checkedAt": "2026-11-29T15:31:29.190Z"
     },
     "https://www.kobc.or.kr/ebz/shippinginfo/kcci/gridList.do?mId=0304000000": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:26.894Z"
+      "checkedAt": "2026-11-29T15:31:29.248Z"
+    },
+    "https://edge.pse.com.ph/": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:29.387Z"
     },
     "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes": {
       "status": 0,
       "state": "unreachable",
-      "checkedAt": "2026-11-27T12:04:27.061Z"
-    },
-    "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:28.382Z"
+      "checkedAt": "2026-11-29T15:31:29.417Z"
     },
     "https://www.icpa.or.kr/content/view.do?menuKey=1942&contentKey=203": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:28.458Z"
+      "checkedAt": "2026-11-29T15:31:29.562Z"
     },
-    "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0030.pdf": {
+    "https://openstat.psa.gov.ph": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:29.569Z"
+    },
+    "https://www.one-line.com/en/service-maps": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:28.687Z"
+      "checkedAt": "2026-11-29T15:31:29.965Z"
+    },
+    "https://comtradedeveloper.un.org": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:30.520Z"
+    },
+    "https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:30.794Z"
     },
     "https://asean.org/wp-content/uploads/2012/10/20707.pdf": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:28.837Z"
+      "checkedAt": "2026-11-29T15:31:31.422Z"
     },
-    "https://www.fda.gov.ph/wp-content/uploads/2024/04/15.-License-to-Operate-LTO.pdf": {
+    "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0030.pdf": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:29.123Z"
-    },
-    "https://lic-public.wto.org/en/product-categories/692/procedure": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:29.212Z"
-    },
-    "https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:29.623Z"
-    },
-    "https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:29.677Z"
+      "checkedAt": "2026-11-29T15:31:31.750Z"
     },
     "https://file.go.gov.sg/appendix-ii-asean-cosmetic-labelling-requirements.pdf": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:29.681Z"
+      "checkedAt": "2026-11-29T15:31:31.884Z"
+    },
+    "https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:32.534Z"
+    },
+    "https://lic-public.wto.org/en/product-categories/692/procedure": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:32.627Z"
+    },
+    "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:32.904Z"
     },
     "https://bps.dti.gov.ph/product-certification/product-certification-schemes": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:29.687Z"
-    },
-    "https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09514.pdf": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:29.914Z"
+      "checkedAt": "2026-11-29T15:31:32.951Z"
     },
     "https://bps.dti.gov.ph/component/edocman/225-republic-act-no-7394-consumer-act-of-the-philippines/download": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:30.175Z"
+      "checkedAt": "2026-11-29T15:31:33.390Z"
+    },
+    "https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09514.pdf": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:33.548Z"
+    },
+    "https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률/제8조": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:33.605Z"
+    },
+    "https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:33.752Z"
+    },
+    "https://www.fda.gov.ph/wp-content/uploads/2024/04/15.-License-to-Operate-LTO.pdf": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:33.919Z"
     },
     "https://www.law.go.kr/법령/수입식품안전관리특별법/제5조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:31.016Z"
+      "checkedAt": "2026-11-29T15:31:34.078Z"
     },
     "https://www.law.go.kr/법령/수입식품안전관리특별법/제15조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:31.040Z"
+      "checkedAt": "2026-11-29T15:31:34.234Z"
     },
     "https://www.law.go.kr/법령/수입식품안전관리특별법/제21조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:31.260Z"
+      "checkedAt": "2026-11-29T15:31:34.308Z"
     },
     "https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률/제4조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:31.602Z"
-    },
-    "https://www.dof.gov.ph/download/accreditation-of-importers-cao-07-2022/": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:31.969Z"
+      "checkedAt": "2026-11-29T15:31:34.481Z"
     },
     "https://www.law.go.kr/법령/식물방역법/제2조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:31.976Z"
+      "checkedAt": "2026-11-29T15:31:34.504Z"
     },
     "https://www.law.go.kr/법령/관세법시행령/제250조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:31.997Z"
+      "checkedAt": "2026-11-29T15:31:34.553Z"
+    },
+    "https://www.dof.gov.ph/download/accreditation-of-importers-cao-07-2022/": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:34.588Z"
     },
     "https://www.law.go.kr/법령/자유무역협정의이행을위한관세법의특례에관한법률/제8조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:32.024Z"
-    },
-    "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3": {
-      "status": 0,
-      "state": "unreachable",
-      "checkedAt": "2026-11-27T12:04:32.147Z"
-    },
-    "https://cms-resources.one-line.com/sites/oneglobal/files/2026-08/2026%20East%20Asia%20-%20Japan%20Service.pdf": {
-      "status": 200,
-      "state": "ok",
-      "checkedAt": "2026-11-27T12:04:32.607Z"
-    },
-    "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ia5": {
-      "status": 0,
-      "state": "unreachable",
-      "checkedAt": "2026-11-27T12:04:32.610Z"
-    },
-    "https://buplant.da.gov.ph/2026/07/20/da-cswct-2026-0024-license-to-operate-federated-distributors-inc/": {
-      "status": 0,
-      "state": "unreachable",
-      "checkedAt": "2026-11-27T12:04:32.655Z"
-    },
-    "https://openstat.psa.gov.ph/": {
-      "status": 403,
-      "state": "protected",
-      "checkedAt": "2026-11-27T12:04:32.687Z"
+      "checkedAt": "2026-11-29T15:31:34.751Z"
     },
     "https://www.law.go.kr/법령/수입식품안전관리특별법/제20조": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:32.895Z"
+      "checkedAt": "2026-11-29T15:31:34.899Z"
+    },
+    "https://cms-resources.one-line.com/sites/oneglobal/files/2026-08/2026%20East%20Asia%20-%20Japan%20Service.pdf": {
+      "status": 200,
+      "state": "ok",
+      "checkedAt": "2026-11-29T15:31:35.577Z"
+    },
+    "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3": {
+      "status": 0,
+      "state": "unreachable",
+      "checkedAt": "2026-11-29T15:31:36.067Z"
+    },
+    "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ia5": {
+      "status": 0,
+      "state": "unreachable",
+      "checkedAt": "2026-11-29T15:31:36.161Z"
+    },
+    "https://openstat.psa.gov.ph/": {
+      "status": 403,
+      "state": "protected",
+      "checkedAt": "2026-11-29T15:31:36.197Z"
     },
     "https://www.law.go.kr/행정규칙/자유무역협정의이행을위한관세법의특례에관한법률사무처리에관한고시": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:34.086Z"
+      "checkedAt": "2026-11-29T15:31:36.385Z"
+    },
+    "https://www.law.go.kr/행정규칙/자유무역협정의이행을위한관세법의특례에관한법률사무처리에관한고시/제22조": {
+      "status": 404,
+      "state": "broken",
+      "checkedAt": "2026-11-29T15:31:36.538Z"
     },
     "https://www.mfds.go.kr/eng/brd/m_15/down.do?brd_id=eng0001&seq=72436&data_tp=A&file_seq=1": {
       "status": 200,
       "state": "ok",
-      "checkedAt": "2026-11-27T12:04:34.887Z"
+      "checkedAt": "2026-11-29T15:31:37.579Z"
+    },
+    "https://buplant.da.gov.ph/2026/07/20/da-cswct-2026-0024-license-to-operate-federated-distributors-inc/": {
+      "status": 0,
+      "state": "unreachable",
+      "checkedAt": "2026-11-29T15:31:38.062Z"
+    },
+    "https://www.law.go.kr/법령/${name}/${article}": {
+      "status": 0,
+      "state": "unreachable",
+      "checkedAt": "2026-11-29T15:31:39.404Z"
     }
   },
-  "generatedAt": "2026-11-29T14:17:51.568Z",
+  "generatedAt": "2026-11-29T15:31:46.571Z",
   "witsPref": {
     "seasoned-laver": {
       "reporter": 608,
@@ -1617,7 +1636,7 @@
   "laws": {
     "kr-foreign-facility": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:31.154Z",
+      "checkedAt": "2026-11-29T15:22:04.939Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제5조",
@@ -1633,7 +1652,7 @@
     },
     "kr-import-business": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:31.986Z",
+      "checkedAt": "2026-11-29T15:22:05.876Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제15조",
@@ -1659,7 +1678,7 @@
     },
     "kr-import-declaration": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:32.371Z",
+      "checkedAt": "2026-11-29T15:22:06.295Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제21조",
@@ -1675,7 +1694,7 @@
     },
     "kr-label": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:33.325Z",
+      "checkedAt": "2026-11-29T15:22:07.350Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률/제4조",
@@ -1701,7 +1720,7 @@
     },
     "kr-plant-quarantine": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:33.944Z",
+      "checkedAt": "2026-11-29T15:22:07.958Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/식물방역법/제2조",
@@ -1717,7 +1736,7 @@
     },
     "kr-fta-origin": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:35.488Z",
+      "checkedAt": "2026-11-29T15:22:09.622Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/자유무역협정의이행을위한관세법의특례에관한법률/제8조",
@@ -1753,7 +1772,7 @@
     },
     "kr-customs-docs": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:36.517Z",
+      "checkedAt": "2026-11-29T15:24:53.478Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/관세법시행령/제250조",
@@ -1769,7 +1788,7 @@
     },
     "kr-halal-marketing": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:37.954Z",
+      "checkedAt": "2026-11-29T15:24:56.059Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률/제8조",
@@ -1792,7 +1811,7 @@
     },
     "kr-cosmetic-route": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:39.035Z",
+      "checkedAt": "2026-11-29T15:24:59.292Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제20조",
@@ -1818,7 +1837,7 @@
     },
     "kr-export-co": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:41.121Z",
+      "checkedAt": "2026-11-29T15:25:01.535Z",
       "checks": [
         {
           "url": "https://www.law.go.kr/행정규칙/자유무역협정의이행을위한관세법의특례에관한법률사무처리에관한고시/제22조",
@@ -1834,7 +1853,7 @@
     },
     "kr-sulfite": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:42.956Z",
+      "checkedAt": "2026-11-29T15:25:09.970Z",
       "checks": [
         {
           "url": "https://www.mfds.go.kr/eng/brd/m_15/down.do?brd_id=eng0001&seq=72436&data_tp=A&file_seq=1",
@@ -1847,7 +1866,7 @@
     },
     "ph-fda-lto": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:43.688Z",
+      "checkedAt": "2026-11-29T15:25:17.920Z",
       "checks": [
         {
           "url": "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf",
@@ -1860,7 +1879,7 @@
     },
     "ph-fda-cpr": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:43.856Z",
+      "checkedAt": "2026-11-29T15:25:18.810Z",
       "checks": [
         {
           "url": "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf",
@@ -1873,7 +1892,7 @@
     },
     "ph-label": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:43.984Z",
+      "checkedAt": "2026-11-29T15:25:18.972Z",
       "checks": [
         {
           "url": "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0030.pdf",
@@ -1886,7 +1905,7 @@
     },
     "ph-bfar": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:45.139Z",
+      "checkedAt": "2026-11-29T15:25:25.428Z",
       "checks": [
         {
           "url": "https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf",
@@ -1899,7 +1918,7 @@
     },
     "ph-meat-extract": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:46.229Z",
+      "checkedAt": "2026-11-29T15:25:28.031Z",
       "checks": [
         {
           "url": "https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf",
@@ -1912,7 +1931,7 @@
     },
     "ph-fda-lto-cos": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:46.826Z",
+      "checkedAt": "2026-11-29T15:25:32.303Z",
       "checks": [
         {
           "url": "https://www.fda.gov.ph/wp-content/uploads/2024/04/15.-License-to-Operate-LTO.pdf",
@@ -1925,7 +1944,7 @@
     },
     "ph-cpn": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:47.308Z",
+      "checkedAt": "2026-11-29T15:25:32.735Z",
       "checks": [
         {
           "url": "https://asean.org/wp-content/uploads/2012/10/20707.pdf",
@@ -1938,7 +1957,7 @@
     },
     "ph-acd-ingredients": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:47.773Z",
+      "checkedAt": "2026-11-29T15:25:33.107Z",
       "checks": [
         {
           "url": "https://asean.org/wp-content/uploads/2012/10/20707.pdf",
@@ -1951,7 +1970,7 @@
     },
     "ph-pif": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:47.906Z",
+      "checkedAt": "2026-11-29T15:25:33.205Z",
       "checks": [
         {
           "url": "https://asean.org/wp-content/uploads/2012/10/20707.pdf",
@@ -1964,7 +1983,7 @@
     },
     "ph-label-cos": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:48.226Z",
+      "checkedAt": "2026-11-29T15:25:37.041Z",
       "checks": [
         {
           "url": "https://file.go.gov.sg/appendix-ii-asean-cosmetic-labelling-requirements.pdf",
@@ -1977,7 +1996,7 @@
     },
     "ph-bps": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:48.673Z",
+      "checkedAt": "2026-11-29T15:25:38.191Z",
       "checks": [
         {
           "url": "https://bps.dti.gov.ph/product-certification/product-certification-schemes",
@@ -1990,7 +2009,7 @@
     },
     "ph-label-consumer": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:49.046Z",
+      "checkedAt": "2026-11-29T15:25:38.553Z",
       "checks": [
         {
           "url": "https://bps.dti.gov.ph/component/edocman/225-republic-act-no-7394-consumer-act-of-the-philippines/download",
@@ -2003,7 +2022,7 @@
     },
     "ph-halal": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:49.253Z",
+      "checkedAt": "2026-11-29T15:25:38.962Z",
       "checks": [
         {
           "url": "https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf",
@@ -2016,7 +2035,7 @@
     },
     "ph-halal-cos": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:49.504Z",
+      "checkedAt": "2026-11-29T15:25:39.310Z",
       "checks": [
         {
           "url": "https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf",
@@ -2029,7 +2048,7 @@
     },
     "ph-fire-code": {
       "ok": true,
-      "checkedAt": "2026-11-29T13:42:49.545Z",
+      "checkedAt": "2026-11-29T15:25:40.191Z",
       "checks": [
         {
           "url": "https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09514.pdf",
@@ -2045,7 +2064,7 @@
     "fda": {
       "freshco-cebu": {
         "query": "Beeggymen",
-        "checkedAt": "2026-11-29T14:14:55.766Z",
+        "checkedAt": "2026-11-29T15:26:52.332Z",
         "lto": [
           {
             "id": "LTO-3000013940882",
@@ -2081,7 +2100,7 @@
       },
       "sees-international": {
         "query": "See's International",
-        "checkedAt": "2026-11-29T14:15:07.333Z",
+        "checkedAt": "2026-11-29T15:28:09.937Z",
         "lto": [
           {
             "id": "LTO-3000006363234",
@@ -2152,7 +2171,7 @@
       },
       "four-seasons-fruits": {
         "query": "Four Seasons Fruits",
-        "checkedAt": "2026-11-29T14:15:18.820Z",
+        "checkedAt": "2026-11-29T15:28:21.201Z",
         "lto": [
           {
             "id": "LTO-3000014483911",
@@ -2179,7 +2198,7 @@
       },
       "three-sisters": {
         "query": "THREE SISTERS",
-        "checkedAt": "2026-11-29T14:15:30.272Z",
+        "checkedAt": "2026-11-29T15:28:33.213Z",
         "lto": [
           {
             "id": "LTO-3000012055011",
@@ -2206,7 +2225,7 @@
       },
       "7d-food": {
         "query": "FPD Food",
-        "checkedAt": "2026-11-29T14:15:41.925Z",
+        "checkedAt": "2026-11-29T15:28:44.500Z",
         "lto": [
           {
             "id": "LTO-3000013791480",
@@ -2285,7 +2304,7 @@
       },
       "freshco-cebu-mango": {
         "query": "Beeggymen",
-        "checkedAt": "2026-11-29T14:15:42.836Z",
+        "checkedAt": "2026-11-29T15:28:45.413Z",
         "lto": [
           {
             "id": "LTO-3000013940882",
@@ -2348,7 +2367,7 @@
       },
       "franklin-baker": {
         "query": "Franklin Baker",
-        "checkedAt": "2026-11-29T14:15:54.281Z",
+        "checkedAt": "2026-11-29T15:28:57.176Z",
         "lto": [
           {
             "id": "CFRR-RXI-FT-482408",
@@ -2443,7 +2462,7 @@
       },
       "peter-paul": {
         "query": "Peter Paul Philippine",
-        "checkedAt": "2026-11-29T14:16:05.422Z",
+        "checkedAt": "2026-11-29T15:29:08.950Z",
         "lto": [
           {
             "id": "LTO-3000015626533",
@@ -2514,7 +2533,7 @@
       },
       "sm-markets": {
         "query": "Supervalue",
-        "checkedAt": "2026-11-29T14:16:18.441Z",
+        "checkedAt": "2026-11-29T15:29:21.905Z",
         "lto": [
           {
             "id": "CFRR-NCR-FW-223597",
@@ -2531,7 +2550,7 @@
       },
       "pk-oriental": {
         "query": "PK Oriental",
-        "checkedAt": "2026-11-29T14:16:29.887Z",
+        "checkedAt": "2026-11-29T15:29:33.686Z",
         "lto": [
           {
             "id": "CFRR-RIVA-FI/W-801679",
@@ -2548,7 +2567,7 @@
       },
       "metro-retail": {
         "query": "Metro Retail",
-        "checkedAt": "2026-11-29T14:16:42.887Z",
+        "checkedAt": "2026-11-29T15:29:47.080Z",
         "lto": [
           {
             "id": "CFRR-RVII-FT-101507",
@@ -2565,7 +2584,7 @@
       },
       "puregold": {
         "query": "Puregold",
-        "checkedAt": "2026-11-29T14:16:54.298Z",
+        "checkedAt": "2026-11-29T15:29:59.007Z",
         "lto": [
           {
             "id": "CFRR-NCR-FI/W-333218",
@@ -2582,7 +2601,7 @@
       },
       "watsons-ph": {
         "query": "Watsons Personal Care",
-        "checkedAt": "2026-11-29T14:17:07.559Z",
+        "checkedAt": "2026-11-29T15:30:12.363Z",
         "lto": [],
         "ltoTotal": 0,
         "cpr": [],
@@ -2590,7 +2609,7 @@
       },
       "robinsons-retail": {
         "query": "Robinson's Supermarket",
-        "checkedAt": "2026-11-29T14:17:19.033Z",
+        "checkedAt": "2026-11-29T15:30:24.386Z",
         "lto": [
           {
             "id": "LTO-3000006365171",
@@ -2607,7 +2626,7 @@
       },
       "puregold-ramen": {
         "query": "Puregold",
-        "checkedAt": "2026-11-29T14:17:19.034Z",
+        "checkedAt": "2026-11-29T15:30:24.390Z",
         "lto": [
           {
             "id": "CFRR-NCR-FI/W-333218",
@@ -2624,7 +2643,7 @@
       },
       "sm-markets-ramen": {
         "query": "Supervalue",
-        "checkedAt": "2026-11-29T14:17:19.034Z",
+        "checkedAt": "2026-11-29T15:30:24.401Z",
         "lto": [
           {
             "id": "CFRR-NCR-FW-223597",
@@ -2641,7 +2660,7 @@
       },
       "robinsons-ramen": {
         "query": "Robinson's Supermarket",
-        "checkedAt": "2026-11-29T14:17:19.964Z",
+        "checkedAt": "2026-11-29T15:30:25.768Z",
         "lto": [
           {
             "id": "CFRR-NCR-FI/E/W-213278",
@@ -2666,7 +2685,7 @@
       },
       "snr": {
         "query": "Kareila",
-        "checkedAt": "2026-11-29T14:17:33.401Z",
+        "checkedAt": "2026-11-29T15:30:38.852Z",
         "lto": [
           {
             "id": "CFRR-NCR-FI/W-462896",
@@ -2715,7 +2734,7 @@
       },
       "fdi": {
         "query": "Federated Distributors",
-        "checkedAt": "2026-11-29T14:17:44.669Z",
+        "checkedAt": "2026-11-29T15:30:55.019Z",
         "lto": [
           {
             "id": "CFRR-NCR-FI/E/W-202971",
@@ -2741,7 +2760,7 @@
     },
     "dart": {
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000224": {
-        "checkedAt": "2026-11-29T14:17:45.830Z",
+        "checkedAt": "2026-11-29T15:30:59.239Z",
         "corpCode": "01153956",
         "filing": "컬리/분기보고서/2026.11.10",
         "name": "주식회사 컬리",
@@ -2757,7 +2776,7 @@
         "founded": "2014-12-31"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000072": {
-        "checkedAt": "2026-11-29T14:17:46.400Z",
+        "checkedAt": "2026-11-29T15:30:59.838Z",
         "corpCode": "00259572",
         "filing": "코스트코코리아/감사보고서/2026.11.17",
         "name": "(주)코스트코 코리아",
@@ -2773,7 +2792,7 @@
         "founded": "1998-05-26"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001087": {
-        "checkedAt": "2026-11-29T14:17:47.299Z",
+        "checkedAt": "2026-11-29T15:31:00.451Z",
         "corpCode": "00872984",
         "filing": "이마트/분기보고서/2026.11.16",
         "name": "(주)이마트",
@@ -2789,7 +2808,7 @@
         "founded": "2011-05-03"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000895": {
-        "checkedAt": "2026-11-29T14:17:48.530Z",
+        "checkedAt": "2026-11-29T15:31:01.337Z",
         "corpCode": "00127954",
         "filing": "CJ프레시웨이/분기보고서/2026.11.16",
         "name": "씨제이프레시웨이(주)",
@@ -2805,7 +2824,7 @@
         "founded": "1988-10-27"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001508": {
-        "checkedAt": "2026-11-29T14:17:49.199Z",
+        "checkedAt": "2026-11-29T15:31:02.182Z",
         "corpCode": "00939331",
         "filing": "한국콜마/분기보고서/2026.11.16",
         "name": "한국콜마(주)",
@@ -2821,7 +2840,7 @@
         "founded": "2012-10-02"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260409003126": {
-        "checkedAt": "2026-11-29T14:17:49.785Z",
+        "checkedAt": "2026-11-29T15:31:02.835Z",
         "corpCode": "01149847",
         "filing": "성경식품/감사보고서/2026.04.09",
         "name": "주식회사성경식품",
@@ -2837,7 +2856,7 @@
         "founded": "2015-01-01"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001208": {
-        "checkedAt": "2026-11-29T14:17:50.465Z",
+        "checkedAt": "2026-11-29T15:31:03.654Z",
         "corpCode": "01009789",
         "filing": "코스맥스/분기보고서/2026.11.13",
         "name": "코스맥스(주)",
@@ -2853,7 +2872,7 @@
         "founded": "2014-03-03"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002161": {
-        "checkedAt": "2026-11-29T14:17:51.149Z",
+        "checkedAt": "2026-11-29T15:31:04.252Z",
         "corpCode": "00759513",
         "filing": "LX하우시스/분기보고서/2026.11.16",
         "name": "(주)엘엑스하우시스",
@@ -2872,7 +2891,7 @@
   },
   "schedules": {
     "Incheon→Manila": {
-      "checkedAt": "2026-11-29T13:57:00.187Z",
+      "checkedAt": "2026-11-29T15:31:14.292Z",
       "url": "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3",
       "transits": [
         10
@@ -2880,7 +2899,7 @@
       "ok": true
     },
     "Manila→Incheon": {
-      "checkedAt": "2026-11-29T13:57:00.189Z",
+      "checkedAt": "2026-11-29T15:31:14.330Z",
       "url": "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3",
       "transits": [
         11,
@@ -2889,7 +2908,7 @@
       "ok": true
     },
     "Davao→Busan": {
-      "checkedAt": "2026-11-29T13:57:00.347Z",
+      "checkedAt": "2026-11-29T15:31:14.433Z",
       "url": "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ia5",
       "transits": [
         9
