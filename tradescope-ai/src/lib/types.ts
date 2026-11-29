@@ -84,6 +84,22 @@ export interface Requirement {
  * A matched legal basis is a cross-check, not a legal review: it shows the rule exists and says what the
  * requirement claims, while how it applies to a given shipment still needs a lawyer or broker.
  */
+/** The legal basis re-read in its current official text by the data sync (scripts/laws.mjs). */
+export interface LawCheckResult {
+  ok: boolean;
+  checkedAt: string;
+  /** law.go.kr versions in force that were read, e.g. "[시행 2026. 10. 8.] [법률 제21525호, …]" */
+  versions: string[];
+  /** fragments found / quoted, over the law.go.kr checks */
+  found: number;
+  total: number;
+  /** official files (PDF) confirmed unchanged, and pages still carrying the quote */
+  files: number;
+  /** at least one check read the law in force (law.go.kr) */
+  inForce: boolean;
+  problems: string[];
+}
+
 export interface LegalBasis {
   /** instrument and article, e.g. 수입식품안전관리 특별법 제5조 */
   citation: Bilingual;
@@ -95,6 +111,8 @@ export interface LegalBasis {
   source: string;
   /** YYYY-MM-DD */
   checkedAt: string;
+  /** attached by the official-data layer when the data sync re-read the text */
+  lawCheck?: LawCheckResult;
 }
 
 export interface YearValue {
@@ -228,6 +246,8 @@ export interface ProductVerification {
     /** set when the benchmark is a product-level official statistic (src/data/official/public-checks) rather than the HS6 Comtrade value */
     source?: string;
     line?: string;
+    /** a second, independent official unit value from the importing side (customs CIF), when comparable */
+    mirror?: { year: number; usdPerKg: number; basis: 'CIF' | 'FOB'; ratio: number; hs: string };
   };
   /** official MFN summaries for the alternative HS candidates, keyed by HS6 */
   altMfn?: Record<string, { year: number; min: number; max: number; lines: number }>;
@@ -246,7 +266,8 @@ export interface LogisticsLane {
   /** forwarder quotation that replaced the seed range (verified-overrides.json) */
   quote?: { reference: string; verifiedBy: string; verifiedAt: string; validUntil?: string };
   /** attached by the official-data layer: a carrier's published transit time for this route (src/data/official/public-checks) */
-  scheduleCheck?: { carrier: string; service: string; transitDays: number; source: string; url: string; checkedAt: string };
+  /** auto: re-read from the carrier's page by the weekly sync; changed: the page no longer shows the recorded figure */
+  scheduleCheck?: { carrier: string; service: string; transitDays: number; source: string; url: string; checkedAt: string; auto?: boolean; changed?: { recorded: number; now: number[] } };
 }
 
 export type PartnerRole = 'buyer' | 'seller';
@@ -279,7 +300,10 @@ export interface Partner {
   /** attached by the official-data layer */
   linkCheck?: LinkCheck;
   registryCheck?: LinkCheck;
-  license?: { text: string; validUntil?: string; source: string; verifiedBy: string; verifiedAt: string; basis?: 'official' | 'expert' };
+  /** auto: read by the weekly data sync from an official register (src/data/official/registers.ts), not entered by hand */
+  license?: { text: string; validUntil?: string; source: string; verifiedBy: string; verifiedAt: string; basis?: 'official' | 'expert'; auto?: boolean; link?: string };
+  /** the company as an official register records it (DART company overview), attached by the official-data layer */
+  company?: { text: string; source: string; url: string; checkedAt: string; homepageMatches?: boolean };
 }
 
 export interface PricingSeed {

@@ -265,6 +265,158 @@ export const LEGAL_BASES: Record<string, LegalBasisEntry> = {
   },
 };
 
+/**
+ * What the weekly data sync re-reads for each entry (scripts/laws.mjs → snapshot.laws), so a legal basis is checked
+ * against the text in force today, not only once by hand:
+ *  - a law.go.kr article (법령 or 행정규칙): the version in force is fetched and every fragment must appear in that
+ *    article. Fragments are verbatim spans of the entry's quote (tests check this), split where the quote has "…".
+ *  - another official file (a PDF): its SHA-256 must still equal the hash of the file the quote was matched in.
+ *  - another official HTML page: the fragments must still be on it.
+ * An entry whose law.go.kr checks all pass (and whose other checks pass) shows as "official": the quoted law is in
+ * force as quoted. Entries checked only through files or pages stay cross-checks — a file that has not changed cannot
+ * show that a later issuance has not amended it.
+ */
+export interface LawCheckSpec {
+  url: string;
+  fragments?: string[];
+  sha256?: string;
+}
+
+const LAW = (name: string, article: string) => `https://www.law.go.kr/법령/${name}/${article}`;
+const FOOD_ACT = '수입식품안전관리특별법';
+const LABEL_ACT = '식품등의표시ㆍ광고에관한법률';
+const FTA_ACT = '자유무역협정의이행을위한관세법의특례에관한법률';
+
+export const LAW_CHECKS: Record<string, LawCheckSpec[]> = {
+  // ---- Korea: in-force text on law.go.kr --------------------------------------------------------------------------
+  'kr-foreign-facility': [
+    {
+      url: LAW(FOOD_ACT, '제5조'),
+      fragments: [
+        '수입식품등을 국내로 수입하려는 자 또는 해외제조업소의 설치ㆍ운영자',
+        '는 해당 해외제조업소의 명칭, 소재지 및 생산 품목 등 총리령으로 정하는 사항을 제20조에 따른 수입신고 전까지 식품의약품안전처장에게 등록을 신청하여야 한다.',
+        '제1항에 따른 해외제조업소 등록의 유효기간은 등록한 날부터 2년으로 하며',
+      ],
+    },
+  ],
+  'kr-import-business': [
+    { url: LAW(FOOD_ACT, '제15조'), fragments: ['제14조제1항 각 호에 따른 영업을 하려는 자는 식품의약품안전처장에게 영업등록을 하여야 한다.'] },
+    {
+      url: LAW(FOOD_ACT, '제17조'),
+      fragments: [
+        '제14조제1항 각 호에 따른 영업을 하려는 자는',
+        '미리 수입식품등의 위생관리 등에 관한 교육을 받아야 한다. 다만, 부득이한 사유로 미리 교육을 받을 수 없는 경우에는 영업을 시작한 뒤에',
+        '교육을 받을 수 있다.',
+      ],
+    },
+  ],
+  'kr-import-declaration': [
+    {
+      url: LAW(FOOD_ACT, '제21조'),
+      fragments: [
+        '식품의약품안전처장은 제20조제1항에 따라 수입신고된 수입식품등에 대하여 통관 절차가 끝나기 전에',
+        '필요한 검사를 하게 하여야 한다.',
+        '수입식품등의 검사이력, 국내외 식품안전정보 등에 따라 수입식품등을 구분하여 차등 검사할 수 있다.',
+      ],
+    },
+  ],
+  'kr-label': [
+    {
+      url: LAW(LABEL_ACT, '제4조'),
+      fragments: [
+        '식품등에는 다음 각 호의 구분에 따른 사항을 표시하여야 한다.',
+        '1. 식품, 식품첨가물 또는 축산물 가. 제품명, 내용량 및 원재료명 나. 영업소 명칭 및 소재지 다. 소비자 안전을 위한 주의사항 라. 제조연월일, 소비기한 또는 품질유지기한',
+      ],
+    },
+    { url: LAW('대외무역법', '제33조'), fragments: ['원산지표시대상물품', '을 수출하거나 수입하려는 자는 그 물품등에 대하여 원산지를 표시하여야 한다.'] },
+  ],
+  'kr-plant-quarantine': [
+    { url: LAW('식물방역법', '제2조'), fragments: ['가목에 규정된 것의 씨앗ㆍ과실 및 가공품(병해충이 잠복할 수 없도록 가공한 것으로서 농림축산식품부령으로 정하는 것은 제외한다)'] },
+  ],
+  'kr-fta-origin': [
+    { url: LAW(FTA_ACT, '제8조'), fragments: ['협정관세를 적용받으려는 자', '는 수입신고의 수리 전까지', '세관장에게 협정관세의 적용을 신청하여야 한다.'] },
+    { url: LAW(FTA_ACT, '제9조'), fragments: ['수입자는 해당 물품의 수입신고 수리일부터 1년 이내에', '협정관세의 적용을 신청할 수 있다.'] },
+    { url: LAW(FTA_ACT, '제15조'), fragments: ['원산지증빙서류 등 대통령령으로 정하는 서류를 5년의 범위에서 대통령령으로 정하는 기간', '동안 보관하여야 한다.'] },
+  ],
+  'kr-customs-docs': [
+    {
+      url: LAW('관세법시행령', '제250조'),
+      fragments: [
+        '법 제245조제1항에서 "대통령령으로 정하는 서류"란 다음 각 호의 서류를 말한다.',
+        '1. 선하증권 사본 또는 항공화물운송장 사본',
+        '2. 원산지증명서(제236조제1항이 적용되는 경우로 한정한다)',
+        '3. 기타 참고서류',
+        '수출입신고를 하는 물품이 법 제226조의 규정에 의한 증명을 필요로 하는 것인 때에는 관련증명서류를 첨부하여 수출입신고를 하여야 한다.',
+      ],
+    },
+  ],
+  'kr-halal-marketing': [
+    {
+      url: LAW(LABEL_ACT, '제8조'),
+      fragments: [
+        '누구든지 식품등의 명칭ㆍ제조방법ㆍ성분 등 대통령령으로 정하는 사항에 관하여 다음 각 호의 어느 하나에 해당하는 표시 또는 광고를 하여서는 아니 된다.',
+        '4. 거짓ㆍ과장된 표시 또는 광고',
+        '5. 소비자를 기만하는 표시 또는 광고',
+      ],
+    },
+    { url: 'https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf', sha256: 'b3e12823907e776e132f931fcf36a9e25969bfd943df8b47af405e3d0b1ddf49' },
+  ],
+  'kr-cosmetic-route': [
+    { url: LAW(FOOD_ACT, '제20조'), fragments: ['영업자가 판매를 목적으로 하거나 영업상 사용할 목적으로 수입식품등을 수입', '하려면 해당 수입식품등을', '식품의약품안전처장에게 수입신고를 하여야 한다.'] },
+    { url: LAW('화장품법', '제8조'), fragments: ['식품의약품안전처장은 화장품의 제조 등에 사용할 수 없는 원료를 지정하여 고시하여야 한다.'] },
+  ],
+  'kr-export-co': [
+    {
+      url: 'https://www.law.go.kr/행정규칙/자유무역협정의이행을위한관세법의특례에관한법률사무처리에관한고시/제22조',
+      fragments: ['증명서발급기관은 다음 각 호와 같다.', '1. 「관세청과 그 소속기관 직제」 제22조에 따른 세관', '2. 「상공회의소법」에 따라 설립된 상공회의소 및 대한상공회의소'],
+    },
+  ],
+  // ---- files matched by hand: unchanged since (SHA-256 of the file read on 2026-11-29) ---------------------------
+  'kr-sulfite': [{ url: 'https://www.mfds.go.kr/eng/brd/m_15/down.do?brd_id=eng0001&seq=72436&data_tp=A&file_seq=1', sha256: 'ec24232d5beecf18b58c39ea7949957cf8ded377a84d24c539457d6121d6de33' }],
+  'ph-fda-lto': [{ url: 'https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf', sha256: 'fd6d60bf0c5e4af39e09bdc96f079089454681a2c4efec7f61b6fee9e8d01830' }],
+  'ph-fda-cpr': [{ url: 'https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf', sha256: 'fd6d60bf0c5e4af39e09bdc96f079089454681a2c4efec7f61b6fee9e8d01830' }],
+  'ph-label': [{ url: 'https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0030.pdf', sha256: 'f4f0f527783584d3973705251d70ba9edff5b4fb61cad3637d2f27d7f6b130f6' }],
+  'ph-bfar': [{ url: 'https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf', sha256: '0d5212eec68f7165ba6d2cd5c61948508229fc9643208f109ccc29ac806ad8f6' }],
+  'ph-meat-extract': [{ url: 'https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf', sha256: '0d5212eec68f7165ba6d2cd5c61948508229fc9643208f109ccc29ac806ad8f6' }],
+  'ph-fda-lto-cos': [{ url: 'https://www.fda.gov.ph/wp-content/uploads/2024/04/15.-License-to-Operate-LTO.pdf', sha256: '68474ed2b0cf21ee21878b1f461a42bf1fc1d02c2840630acf758c9cc1184333' }],
+  'ph-cpn': [{ url: 'https://asean.org/wp-content/uploads/2012/10/20707.pdf', sha256: '00539045efc5f4eaef5d50aa997c0f29507d90f393764dda8b21c2444a58d7b1' }],
+  'ph-acd-ingredients': [{ url: 'https://asean.org/wp-content/uploads/2012/10/20707.pdf', sha256: '00539045efc5f4eaef5d50aa997c0f29507d90f393764dda8b21c2444a58d7b1' }],
+  'ph-pif': [{ url: 'https://asean.org/wp-content/uploads/2012/10/20707.pdf', sha256: '00539045efc5f4eaef5d50aa997c0f29507d90f393764dda8b21c2444a58d7b1' }],
+  'ph-label-cos': [{ url: 'https://file.go.gov.sg/appendix-ii-asean-cosmetic-labelling-requirements.pdf', sha256: '7c2140eaecf7640c64f432acadeb797bbfad11f7db894b66958e07f4fa79ac1f' }],
+  'ph-bps': [
+    {
+      url: 'https://bps.dti.gov.ph/product-certification/product-certification-schemes',
+      fragments: ['Products covered by the mandatory certification, whether locally manufactured or imported, are not allowed to be distributed in the Philippine market without the necessary PS or ICC marks.'],
+    },
+  ],
+  'ph-label-consumer': [{ url: 'https://bps.dti.gov.ph/component/edocman/225-republic-act-no-7394-consumer-act-of-the-philippines/download', sha256: 'b72640d6dd39f42fff056bbe7871f5b2da6a5d6a63766ff5fb11c9ec0b1dd7db' }],
+  'ph-halal': [{ url: 'https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf', sha256: 'b3e12823907e776e132f931fcf36a9e25969bfd943df8b47af405e3d0b1ddf49' }],
+  'ph-halal-cos': [{ url: 'https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf', sha256: 'b3e12823907e776e132f931fcf36a9e25969bfd943df8b47af405e3d0b1ddf49' }],
+  'ph-fire-code': [{ url: 'https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09514.pdf', sha256: '9cb5a50e336d45c7ab1ba196624d1ecf9ce3cfee02f76831eddae9b9ea2f3c82' }],
+  // ph-ntc (WTO database answers 403 to automated clients) and ph-boc-clearance (the DOF download page is not the
+  // text itself) have no automatic check.
+};
+
+/** Problems with an entry's checks: every fragment must be a verbatim span of the entry's own quote. */
+export function lawCheckProblems(id: string, specs: LawCheckSpec[], quote: string): string[] {
+  const norm = (s: string) =>
+    s
+      .normalize('NFC')
+      .replace(/[ㆍ·・‧∙•]/g, '·')
+      .replace(/[“”″„]/g, '"')
+      .replace(/[‘’′]/g, "'")
+      .replace(/[\s ​]+/g, '');
+  const q = norm(quote);
+  const out: string[] = [];
+  for (const s of specs) {
+    if (!isOfficialLawUrl(s.url)) out.push(`${id}: ${s.url} is not an official https law host`);
+    if (!s.fragments?.length && !s.sha256) out.push(`${id}: ${s.url} has nothing to check`);
+    if (s.sha256 && !/^[0-9a-f]{64}$/.test(s.sha256)) out.push(`${id}: sha256 must be 64 hex characters`);
+    for (const f of s.fragments ?? []) if (f.trim().length < 6 || !q.includes(norm(f))) out.push(`${id}: fragment not in the quote — ${f.slice(0, 40)}`);
+  }
+  return out;
+}
+
 /** The legal basis of a product's requirement, if one has been matched. */
 export function legalBasisFor(requirementId: string, productId: string): LegalBasis | undefined {
   const e = LEGAL_BASES[requirementId];

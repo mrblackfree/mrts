@@ -114,6 +114,12 @@ export default function PartnersModule({ product, intent, onOpen }: { product: T
                       {t('registryChecked')}
                     </Badge>
                   )}
+                  {c.company && (
+                    <Badge tone="violet" title={`${c.company.source} · ${c.company.checkedAt.slice(0, 10)}`}>
+                      <BadgeCheck className="size-3" />
+                      {t('companyOfficial')}
+                    </Badge>
+                  )}
                   {c.license ? (
                     <Badge tone="violet" title={`${c.license.source} · ${c.license.verifiedBy} · ${c.license.verifiedAt}`}>
                       <BadgeCheck className="size-3" />
@@ -146,6 +152,7 @@ export default function PartnersModule({ product, intent, onOpen }: { product: T
                   )}
                 </div>
                 {c.license && <p className="mt-1 text-[11px] text-violet-700 dark:text-violet-300">{c.license.text}{c.license.validUntil ? ` · ~${c.license.validUntil}` : ''}</p>}
+                {c.company && <p className="mt-1 text-[11px] text-violet-700 dark:text-violet-300">{c.company.text}</p>}
                 <div className="no-print mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 dark:border-white/[0.06]">
                   <Button size="md" onClick={() => onOpen(c.id, 'analysis')}>
                     <ScanSearch className="size-3.5" aria-hidden />

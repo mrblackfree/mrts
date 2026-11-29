@@ -22,6 +22,8 @@ export interface LaneSchedule {
   url: string;
   /** YYYY-MM-DD */
   checkedAt: string;
+  /** port names as the carrier's service page writes them: the weekly data sync re-reads the page (scripts/schedules.mjs) */
+  stops?: [string, string];
 }
 
 /** Keyed by "from→to" (FCL only: an LCL shipment adds consolidation time the schedule does not show). */
@@ -51,6 +53,7 @@ export const LANE_SCHEDULES: Record<string, LaneSchedule> = {
     carrier: 'Maersk',
     service: 'PH3',
     transitDays: 10,
+    stops: ['Inchon', 'Manila'],
     frequency: b('주 1항차 (인천항만공사 정기서비스 목록 2026-11-01)', 'Weekly (Incheon Port Authority service list, 2026-11-01)'),
     source: 'Maersk PH3 service timetable — Inchon day 11 → Manila day 21, via Shanghai and Ningbo (page shows no effective date)',
     url: 'https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3',
@@ -60,6 +63,7 @@ export const LANE_SCHEDULES: Record<string, LaneSchedule> = {
     carrier: 'Maersk',
     service: 'PH3',
     transitDays: 11,
+    stops: ['Manila', 'Inchon'],
     frequency: b('주 1항차 (인천항만공사 정기서비스 목록 2026-11-01)', 'Weekly (Incheon Port Authority service list, 2026-11-01)'),
     source: 'Maersk PH3 service timetable — Manila day 0 → Inchon day 11 via Qingdao (9 days from the second Manila call; page shows no effective date)',
     url: 'https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3',
@@ -69,6 +73,7 @@ export const LANE_SCHEDULES: Record<string, LaneSchedule> = {
     carrier: 'Maersk',
     service: 'IA5',
     transitDays: 9,
+    stops: ['Davao City', 'Busan'],
     frequency: b('선사 페이지에 빈도 표기 없음', 'Frequency not stated on the carrier page'),
     source: 'Maersk IA5 service timetable — Davao City day 40 → Busan day 49, via Cagayan de Oro and Shanghai (page shows no effective date)',
     url: 'https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ia5',

@@ -20,10 +20,13 @@ import overridesJson from '../verified-overrides.json';
 import snapshotJson from './snapshot.json';
 import { legalBasisFor } from './legal-bases';
 import { laneSchedule, PRICE_BENCHMARKS } from './public-checks';
+import { PH_FDA } from './registers';
 import { todayIso } from '@/lib/format';
 import type {
   Bilingual,
   CompetitorShare,
+  LawCheckResult,
+  Partner,
   LinkCheck,
   MfnCheck,
   PrefCheck,
@@ -85,7 +88,7 @@ export interface SourceStatus {
 
 interface Snapshot {
   generatedAt?: string;
-  sources?: Partial<Record<'comtrade' | 'wits' | 'kcs' | 'kcci' | 'psa' | 'links' | 'overrides', SourceStatus>>;
+  sources?: Partial<Record<'comtrade' | 'wits' | 'kcs' | 'kcci' | 'psa' | 'links' | 'overrides' | 'laws' | 'registers', SourceStatus>>;
   comtrade?: { products?: Record<string, SnapProduct>; overview?: { krExportsToPh: YearValue[]; krImportsFromPh: YearValue[] } };
   wits?: Record<string, Record<string, WitsEntry>>;
   witsPref?: Record<string, PrefEntry>;
@@ -97,6 +100,59 @@ interface Snapshot {
   psa?: { year: number; updated: string | null; url: string; products: Record<string, { year: number; usdPerKg: number; tonnes: number; basis: 'FOB'; line: string }> };
   /** weekly freight index (reference only — never verifies a lane) */
   freightIndex?: { kcci?: FreightIndex };
+  /** legal bases re-read in their current official text (scripts/laws.mjs), by requirement id */
+  laws?: Record<string, { ok: boolean; checkedAt: string; kept?: boolean; checks: LawCheckRaw[] }>;
+  /** official registers (scripts/registers.mjs): Philippine FDA by partner id, DART by filing URL */
+  registers?: { fda?: Record<string, FdaRaw>; dart?: Record<string, DartRaw> };
+  /** carrier service pages re-read (scripts/schedules.mjs), by "from→to" */
+  schedules?: Record<string, { checkedAt: string; url: string; transits: number[]; ok: boolean }>;
+}
+
+interface LawCheckRaw {
+  url: string;
+  kind: 'law' | 'file' | 'page' | 'none';
+  ok: boolean;
+  transient?: boolean;
+  version?: string;
+  effective?: string;
+  found?: number;
+  total?: number;
+  missing?: string[];
+  error?: string;
+}
+
+interface FdaRecord {
+  id: string;
+  kind: 'food' | 'cosmetics';
+  name?: string;
+  activity?: string;
+  product?: string;
+  brand?: string;
+  company?: string;
+  validUntil?: string;
+  cancelled?: boolean;
+}
+
+interface FdaRaw {
+  checkedAt: string;
+  lto: FdaRecord[];
+  ltoTotal?: number;
+  cpr: FdaRecord[];
+  cprTotal: number;
+}
+
+interface DartRaw {
+  checkedAt: string;
+  corpCode: string;
+  filing?: string;
+  name: string;
+  nameEn?: string;
+  ceo?: string;
+  corpNo?: string;
+  bizNo?: string;
+  address?: string;
+  homepage?: string;
+  founded?: string;
 }
 
 export interface FreightIndex {
@@ -169,6 +225,94 @@ export const OFFICIAL = {
 
 const ymd = (iso?: string) => (iso ? iso.slice(0, 10).replace(/-/g, '.') : undefined);
 const today = () => todayIso();
+
+/**
+ * An automatic check (law text, register record) counts only while it is recent: the weekly sync renews it, and a
+ * check older than this falls back to the level the data had without it.
+ */
+export const AUTO_CHECK_DAYS = 45;
+export function autoCheckFresh(checkedAt: string | undefined, now = today()): boolean {
+  if (!checkedAt) return false;
+  const age = (Date.parse(`${now}T00:00:00Z`) - Date.parse(checkedAt)) / 86_400_000;
+  return Number.isFinite(age) && age <= AUTO_CHECK_DAYS;
+}
+
+/** The latest re-reading of a requirement's legal basis, when it is recent. */
+export function lawCheckFor(requirementId: string): LawCheckResult | undefined {
+  const r = SNAP.laws?.[requirementId];
+  if (!r || !autoCheckFresh(r.checkedAt)) return undefined;
+  const law = r.checks.filter((c) => c.kind === 'law');
+  return {
+    ok: r.ok,
+    checkedAt: r.checkedAt,
+    versions: [...new Set(law.map((c) => c.version).filter((v): v is string => !!v))],
+    found: law.reduce((n, c) => n + (c.found ?? 0), 0),
+    total: law.reduce((n, c) => n + (c.total ?? 0), 0),
+    files: r.checks.filter((c) => (c.kind === 'file' || c.kind === 'page') && c.ok).length,
+    inForce: law.length > 0,
+    problems: r.checks.filter((c) => !c.ok).map((c) => c.error ?? `${(c.missing ?? []).length}/${c.total ?? 0} quoted fragments not found in ${c.url}`),
+  };
+}
+
+/** Licences that let the holder import come first (CFRR-…-FI/W-…: importer / wholesaler; or the listed activity). */
+const importsFirst = (r: FdaRecord) => (/-F[A-Z/]*I|import/i.test(`${r.id} ${r.activity ?? ''}`) ? 0 : 1);
+
+/** Valid licences and product registrations the Philippine FDA lists for a partner (recent sync only). */
+function fdaLicence(partnerId: string): Partner['license'] | undefined {
+  const r = SNAP.registers?.fda?.[partnerId];
+  if (!r || !autoCheckFresh(r.checkedAt)) return undefined;
+  const d = today();
+  const valid = (x: FdaRecord) => !x.cancelled && !!x.validUntil && x.validUntil >= d;
+  const lto = r.lto.filter(valid).sort((a, b) => importsFirst(a) - importsFirst(b) || String(b.validUntil).localeCompare(String(a.validUntil)));
+  const cpr = r.cpr.filter(valid);
+  if (!lto.length && !cpr.length) return undefined;
+  const parts: string[] = [];
+  if (lto.length) {
+    const l = lto[0];
+    const more = Math.max(lto.length, r.ltoTotal ?? 0) - 1;
+    parts.push(`FDA ${l.id.startsWith('LTO') ? '' : 'LTO '}${l.id} — ${l.name ?? ''}${l.activity ? ` (${l.activity})` : ''}${more > 0 ? ` +${more} LTO` : ''}`);
+  }
+  if (cpr.length) {
+    const c = cpr[0];
+    parts.push(`CPR ${c.id} ${c.product ?? ''}${c.brand && c.brand !== '--' ? ` (${c.brand})` : ''}${r.cprTotal > 1 ? ` +${r.cprTotal - 1}` : ''}`);
+  }
+  return {
+    text: parts.join(' · ').replace(/\s+/g, ' '),
+    validUntil: (lto[0] ?? cpr[0]).validUntil,
+    source: 'Philippine FDA verification portal (verification.fda.gov.ph)',
+    verifiedBy: 'weekly automatic lookup',
+    verifiedAt: r.checkedAt.slice(0, 10),
+    basis: 'official',
+    auto: true,
+    link: PH_FDA[partnerId]?.link,
+  };
+}
+
+const siteHost = (s?: string) => {
+  const t = (s ?? '').trim();
+  if (!t) return undefined;
+  try {
+    return new URL(/^https?:\/\//i.test(t) ? t : `https://${t}`).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return undefined;
+  }
+};
+
+/** The company as DART's company overview records it (recent sync only). */
+function dartCompany(pt: Partner): Partner['company'] | undefined {
+  const r = pt.registry ? SNAP.registers?.dart?.[pt.registry.url] : undefined;
+  if (!r || !autoCheckFresh(r.checkedAt)) return undefined;
+  const web = siteHost(pt.website);
+  const home = siteHost(r.homepage);
+  const fields = [r.name, r.bizNo && `사업자등록번호 ${r.bizNo}`, r.corpNo && `법인등록번호 ${r.corpNo}`, r.ceo && `대표 ${r.ceo}`, r.founded && `설립 ${r.founded}`].filter(Boolean);
+  return {
+    text: fields.join(' · '),
+    source: 'DART 기업개황 (금융감독원 전자공시시스템)',
+    url: pt.registry!.url,
+    checkedAt: r.checkedAt,
+    ...(web && home ? { homepageMatches: web === home || web.endsWith(`.${home}`) || home.endsWith(`.${web}`) } : {}),
+  };
+}
 function isActive(e: OverrideEntry) {
   const d = today();
   return (!e.validFrom || e.validFrom <= d) && (!e.validUntil || e.validUntil >= d);
@@ -385,7 +529,19 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
     const ratio = Math.round((seedPerKg / uv.usdPerKg) * 100) / 100;
     const comparable = bench ? true : p.pricing.priceComparable !== false;
     const status = !comparable ? 'not-comparable' : ratio >= 0.5 && ratio <= 2 ? 'consistent' : 'outlier';
-    verification.priceCheck = { year: uv.year, usdPerKg: uv.usdPerKg, basis: uv.basis, seedPerKg, ratio, status, ...(bench ? { source: bench.source, line: bench.line } : {}) };
+    // with a product-level benchmark (exporter FOB), the importer's customs unit value (CIF, Comtrade HS6) is a second,
+    // independent official figure when the HS6 is comparable with the item
+    const m = bench && snapP?.unitValue && snapP.unitValue.basis !== bench.basis && p.pricing.priceComparable !== false ? snapP.unitValue : undefined;
+    const mirror = m ? { year: m.year, usdPerKg: m.usdPerKg, basis: m.basis, ratio: Math.round((seedPerKg / m.usdPerKg) * 100) / 100, hs: dotted(snapP!.hsBasis) } : undefined;
+    verification.priceCheck = { year: uv.year, usdPerKg: uv.usdPerKg, basis: uv.basis, seedPerKg, ratio, status, ...(bench ? { source: bench.source, line: bench.line } : {}), ...(mirror ? { mirror } : {}) };
+  }
+
+  // 2b) official registers (weekly sync) — before the overrides, so a value entered by hand still wins ----------
+  for (const pt of p.partners) {
+    const lic = fdaLicence(pt.id);
+    if (lic) pt.license = lic;
+    const co = dartCompany(pt);
+    if (co) pt.company = co;
   }
 
   // 3) human-verified overrides ------------------------------------------------
@@ -459,7 +615,10 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
   for (const r of p.requirements) {
     r.linkCheck = links[r.url];
     const lb = legalBasisFor(r.id, p.id);
-    if (lb) r.legalBasis = lb;
+    if (lb) {
+      const lc = lawCheckFor(r.id);
+      r.legalBasis = lc ? { ...lb, lawCheck: lc } : lb;
+    }
   }
   for (const pt of p.partners) {
     pt.linkCheck = links[pt.website];
@@ -467,7 +626,18 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
   }
   for (const l of p.logistics) {
     const sc = laneSchedule(l.from, l.to, l.mode);
-    if (sc) l.scheduleCheck = { carrier: sc.carrier, service: sc.service, transitDays: sc.transitDays, source: sc.source, url: sc.url, checkedAt: sc.checkedAt };
+    if (!sc) continue;
+    l.scheduleCheck = { carrier: sc.carrier, service: sc.service, transitDays: sc.transitDays, source: sc.source, url: sc.url, checkedAt: sc.checkedAt };
+    // the weekly sync re-read the carrier's page: same figure → renewed; another figure → the page now says that
+    const re = SNAP.schedules?.[`${l.from}→${l.to}`];
+    if (re && autoCheckFresh(re.checkedAt)) {
+      l.scheduleCheck.checkedAt = re.checkedAt;
+      l.scheduleCheck.auto = true;
+      if (!re.ok && re.transits.length) {
+        l.scheduleCheck.changed = { recorded: sc.transitDays, now: re.transits };
+        l.scheduleCheck.transitDays = re.transits[0];
+      }
+    }
   }
 
   // 5) verification items -------------------------------------------------------
@@ -513,17 +683,38 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
   });
   for (const r of p.requirements) {
     const lb = r.legalBasis;
+    const lc = lb?.lawCheck;
+    // A law matched by hand in an official text is a cross-check. Re-read automatically in the version in force
+    // (law.go.kr) with every quoted fragment found, it is official — the law is in force as quoted. A quote that is no
+    // longer in the text drops the item to the seed level until it is matched again. A lawyer's review stays "verified".
+    const inForce = !!lc && lc.ok && lc.inForce;
+    const broken = !!lc && !lc.ok;
+    const files = lc?.files ? { ko: ` · 원문 파일 ${lc.files}건 대조 당시와 동일(SHA-256)`, en: ` · ${lc.files} official file(s) unchanged since matched (SHA-256)` } : { ko: '', en: '' };
+    let detail: Bilingual | undefined;
+    if (!r.reviewed && lb) {
+      if (inForce)
+        detail = b(
+          `현행 법령 원문 자동 대조: ${lb.citation.ko} — 인용 문구 ${lc!.found}/${lc!.total}개가 지금 시행 중인 원문과 그대로 일치${files.ko} · 매주 다시 대조 · 적용 여부는 변호사·관세사 검토 전`,
+          `Matched automatically against the law in force: ${lb.citation.en} — all ${lc!.total} quoted fragments appear verbatim in the current text${files.en} · re-checked weekly · how it applies is not yet reviewed by a lawyer or broker`,
+        );
+      else if (lc?.ok)
+        detail = b(
+          `근거 법령 원문 대조: ${lb.citation.ko}${files.ko}, 매주 확인 · 이후 개정 여부와 적용 여부는 전문가 검토 전`,
+          `Legal basis matched in the official text: ${lb.citation.en}${files.en}, checked weekly · later amendments and how it applies are not yet reviewed by an expert`,
+        );
+      else detail = b(`근거 법령 원문 대조: ${lb.citation.ko} · 적용 여부는 변호사·관세사 검토 전`, `Legal basis matched in the official text: ${lb.citation.en} · how it applies is not yet reviewed by a lawyer or broker`);
+    }
     items.push({
       key: `req:${r.id}`,
       category: 'requirements',
       label: r.title,
-      // a law matched in its official text is a cross-check; only a lawyer's review makes it verified
-      level: r.reviewed ? 'verified' : lb ? 'crosscheck' : 'seed',
-      source: r.reviewed ? `${r.reviewed.source} · ${r.reviewed.verifiedBy}` : lb ? lb.source : undefined,
-      checkedAt: r.reviewed?.verifiedAt ?? lb?.checkedAt ?? r.linkCheck?.checkedAt,
-      detail:
-        !r.reviewed && lb
-          ? b(`근거 법령 원문 대조: ${lb.citation.ko} · 적용 여부는 변호사·관세사 검토 전`, `Legal basis matched in the official text: ${lb.citation.en} · how it applies is not yet reviewed by a lawyer or broker`)
+      level: r.reviewed ? 'verified' : inForce ? 'official' : lb && !broken ? 'crosscheck' : 'seed',
+      source: r.reviewed ? `${r.reviewed.source} · ${r.reviewed.verifiedBy}` : inForce ? `국가법령정보센터 현행 법령 자동 대조 · ${lc!.versions.join(' · ')}` : lb ? lb.source : undefined,
+      checkedAt: r.reviewed?.verifiedAt ?? lc?.checkedAt ?? lb?.checkedAt ?? r.linkCheck?.checkedAt,
+      detail,
+      conflict:
+        broken && !r.reviewed
+          ? b(`현행 원문 재대조 실패 — ${lc!.problems.join(' / ')} · 법령 개정 여부를 다시 대조하세요`, `Re-check against the current text failed — ${lc!.problems.join(' / ')} · match the law again`)
           : undefined,
     });
   }
@@ -532,15 +723,35 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
     const webOk = answered(pt.linkCheck);
     // an official filing or register page shows the company exists (cross-check); licences still need the LTO etc.
     const regOk = !!pt.registry && answered(pt.registryCheck);
+    const lic = pt.license;
+    const co = pt.company;
+    const home =
+      co?.homepageMatches === undefined
+        ? { ko: '', en: '' }
+        : co.homepageMatches
+          ? { ko: ' · 등록 홈페이지 = 거래처 웹사이트', en: ' · registered homepage = partner website' }
+          : { ko: ' · 등록 홈페이지가 거래처 웹사이트와 다름', en: ' · registered homepage differs from the partner website' };
     items.push({
       key: `partner:${pt.id}`,
       category: 'partners',
       label: b(pt.name, pt.name),
-      level: pt.license ? (pt.license.basis === 'official' ? 'official' : 'verified') : regOk || webOk ? 'crosscheck' : 'seed',
-      source: pt.license ? `${pt.license.source} · ${pt.license.verifiedBy}` : regOk ? pt.registry!.label : undefined,
-      checkedAt: pt.license?.verifiedAt ?? (regOk ? pt.registryCheck?.checkedAt : pt.linkCheck?.checkedAt),
-      detail: pt.license
-        ? b(pt.license.text, pt.license.text)
+      // a licence read from an official register (automatically or by hand) is official, a broker's or partner's
+      // confirmation verified; a company found in an official register (DART company overview) is official too
+      level: lic ? (lic.basis === 'official' ? 'official' : 'verified') : co ? 'official' : regOk || webOk ? 'crosscheck' : 'seed',
+      source: lic ? `${lic.source} · ${lic.verifiedBy}` : co ? co.source : regOk ? pt.registry!.label : undefined,
+      checkedAt: lic?.verifiedAt ?? co?.checkedAt ?? (regOk ? pt.registryCheck?.checkedAt : pt.linkCheck?.checkedAt),
+      detail: lic?.auto
+        ? b(
+            `필리핀 FDA 공식 명단에서 유효한 인허가 확인(매주 자동 조회): ${lic.text}${lic.validUntil ? ` · ~${lic.validUntil}` : ''}${lic.link ? ` · 연결 근거: ${lic.link}` : ''}`,
+            `Valid licence found in the Philippine FDA register (looked up weekly): ${lic.text}${lic.validUntil ? ` · to ${lic.validUntil}` : ''}${lic.link ? ` · link: ${lic.link}` : ''}`,
+          )
+        : lic
+        ? b(lic.text, lic.text)
+        : co
+          ? b(
+              `DART 기업개황(공식 등록 정보, 매주 자동 조회): ${co.text}${home.ko} · 식품을 직접 수입하면 수입식품 영업등록은 별도 확인`,
+              `DART company overview (official registration, looked up weekly): ${co.text}${home.en} · if the company imports food itself, its import business registration is a separate check`,
+            )
         : regOk
           ? b(
               `공식 공시·명단에서 회사 확인 (${pt.registry!.label})${webOk ? '' : ' · 회사 웹사이트 응답 없음'} · 인허가(LTO 등)는 미검증`,
@@ -565,11 +776,21 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
       detail:
         !l.quote && sc
           ? b(
-              `선사 공개 스케줄 ${sc.carrier} ${sc.service}: ${sc.transitDays}일${scheduleOk ? '' : ' — 범위 밖, 확인 필요'} · 운임은 견적 전`,
-              `Published ${sc.carrier} ${sc.service} transit: ${sc.transitDays} days${scheduleOk ? '' : ' — outside the range, review'} · freight not yet quoted`,
+              `선사 공개 스케줄 ${sc.carrier} ${sc.service}: ${sc.transitDays}일${sc.auto ? ' (선사 페이지 매주 자동 재확인)' : ''}${scheduleOk ? '' : ' — 범위 밖, 확인 필요'} · 운임은 견적 전`,
+              `Published ${sc.carrier} ${sc.service} transit: ${sc.transitDays} days${sc.auto ? ' (carrier page re-read weekly)' : ''}${scheduleOk ? '' : ' — outside the range, review'} · freight not yet quoted`,
             )
-          : undefined,
-      conflict: !l.quote && sc && !scheduleOk ? b(`공개 스케줄 ${sc.transitDays}일이 시드 범위(${l.transitDays[0]}~${l.transitDays[1]}일) 밖`, `Published ${sc.transitDays} days is outside the seed range (${l.transitDays[0]}–${l.transitDays[1]} days)`) : undefined,
+          : !l.quote
+            ? b(
+                l.mode === 'LCL' ? '혼재(LCL)는 CFS 집하·대기 기간이 선사 스케줄에 없어 포워더 견적으로만 확인' : '이 구간을 직접 잇는 선사 공개 스케줄 없음(환적) — 운송 기간·운임 모두 포워더 견적으로만 확인',
+                l.mode === 'LCL' ? 'LCL adds consolidation time no carrier schedule shows — only a forwarder quote confirms it' : 'No carrier publishes a schedule for this lane (transhipment) — transit and freight are confirmed only by a forwarder quote',
+              )
+            : undefined,
+      conflict:
+        !l.quote && sc?.changed
+          ? b(`선사 페이지가 바뀜: 기록 ${sc.changed.recorded}일 → 현재 ${sc.changed.now.join('/')}일 — 스케줄 다시 대조 필요`, `Carrier page changed: recorded ${sc.changed.recorded} days, now ${sc.changed.now.join('/')} — re-check the schedule`)
+          : !l.quote && sc && !scheduleOk
+            ? b(`공개 스케줄 ${sc.transitDays}일이 시드 범위(${l.transitDays[0]}~${l.transitDays[1]}일) 밖`, `Published ${sc.transitDays} days is outside the seed range (${l.transitDays[0]}–${l.transitDays[1]} days)`)
+            : undefined,
     });
   });
   const pc = verification.priceCheck;
@@ -582,8 +803,8 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
     checkedAt: pc ? syncAt : undefined,
     detail: pc
       ? b(
-          `시드 $${pc.seedPerKg}/kg vs ${pc.line ? `공식 수출 단가(${pc.line}, ${pc.year} ${pc.basis})` : '공식 통관 단가'} $${pc.usdPerKg}/kg (${pc.ratio}배)${pc.status === 'not-comparable' ? ' — HS 기준 상이로 비교 불가' : ''} · 실제 견적 전`,
-          `Seed $${pc.seedPerKg}/kg vs ${pc.line ? `official export unit value (${pc.line}, ${pc.year} ${pc.basis})` : 'official unit value'} $${pc.usdPerKg}/kg (${pc.ratio}×)${pc.status === 'not-comparable' ? ' — HS basis not comparable' : ''} · no quotation yet`,
+          `시드 $${pc.seedPerKg}/kg vs ${pc.line ? `공식 수출 단가(${pc.line}, ${pc.year} ${pc.basis})` : '공식 통관 단가'} $${pc.usdPerKg}/kg (${pc.ratio}배)${pc.mirror ? ` · 수입국 통관 단가(HS ${pc.mirror.hs}, ${pc.mirror.year} ${pc.mirror.basis}) $${pc.mirror.usdPerKg}/kg (${pc.mirror.ratio}배)` : ''}${pc.status === 'not-comparable' ? ' — HS 기준 상이로 비교 불가' : ''} · 공식 통계는 평균 단가라 실제 거래가는 견적으로만 확정`,
+          `Seed $${pc.seedPerKg}/kg vs ${pc.line ? `official export unit value (${pc.line}, ${pc.year} ${pc.basis})` : 'official unit value'} $${pc.usdPerKg}/kg (${pc.ratio}×)${pc.mirror ? ` · importer's customs unit value (HS ${pc.mirror.hs}, ${pc.mirror.year} ${pc.mirror.basis}) $${pc.mirror.usdPerKg}/kg (${pc.mirror.ratio}×)` : ''}${pc.status === 'not-comparable' ? ' — HS basis not comparable' : ''} · official statistics are averages; only a quotation fixes the actual price`,
         )
       : undefined,
     conflict: pc?.status === 'outlier' ? b(`시드 단가가 공식 통관 단가의 ${pc.ratio}배 — 견적으로 재확인 필요`, `Seed price is ${pc.ratio}× the official unit value — confirm with a quotation`) : undefined,

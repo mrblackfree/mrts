@@ -40,7 +40,7 @@
     },
     "overrides": {
       "status": "ok",
-      "entries": 76,
+      "entries": 77,
       "errors": []
     },
     "kcci": {
@@ -50,6 +50,35 @@
     "psa": {
       "status": "ok",
       "fetchedAt": "2026-11-27T11:37:35.090Z",
+      "errors": []
+    },
+    "laws": {
+      "status": "ok",
+      "fetchedAt": "2026-11-29T13:42:49.545Z",
+      "counts": {
+        "matched": 26,
+        "entries": 26
+      },
+      "errors": []
+    },
+    "registers": {
+      "status": "ok",
+      "fetchedAt": "2026-11-29T14:17:51.150Z",
+      "counts": {
+        "fda": 19,
+        "fdaSpecs": 19,
+        "dart": 8,
+        "dartFilings": 8
+      },
+      "errors": []
+    },
+    "schedules": {
+      "status": "ok",
+      "fetchedAt": "2026-11-29T13:57:00.347Z",
+      "counts": {
+        "matched": 3,
+        "lanes": 3
+      },
       "errors": []
     }
   },
@@ -1456,7 +1485,7 @@
       "checkedAt": "2026-11-27T12:04:34.887Z"
     }
   },
-  "generatedAt": "2026-11-27T12:04:34.896Z",
+  "generatedAt": "2026-11-29T14:17:51.568Z",
   "witsPref": {
     "seasoned-laver": {
       "reporter": 608,
@@ -1583,6 +1612,1289 @@
         "basis": "FOB",
         "line": "AHTN 1513.11.10 virgin coconut oil — Philippines → Korea"
       }
+    }
+  },
+  "laws": {
+    "kr-foreign-facility": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:31.154Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제5조",
+          "kind": "law",
+          "ok": true,
+          "seq": "285337",
+          "effective": "2026-10-08",
+          "version": "[시행 2026. 10. 8.] [법률 제21525호, 2026. 4. 7., 타법개정]",
+          "found": 3,
+          "total": 3
+        }
+      ]
+    },
+    "kr-import-business": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:31.986Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제15조",
+          "kind": "law",
+          "ok": true,
+          "seq": "285337",
+          "effective": "2026-10-08",
+          "version": "[시행 2026. 10. 8.] [법률 제21525호, 2026. 4. 7., 타법개정]",
+          "found": 1,
+          "total": 1
+        },
+        {
+          "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제17조",
+          "kind": "law",
+          "ok": true,
+          "seq": "285337",
+          "effective": "2026-10-08",
+          "version": "[시행 2026. 10. 8.] [법률 제21525호, 2026. 4. 7., 타법개정]",
+          "found": 3,
+          "total": 3
+        }
+      ]
+    },
+    "kr-import-declaration": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:32.371Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제21조",
+          "kind": "law",
+          "ok": true,
+          "seq": "285337",
+          "effective": "2026-10-08",
+          "version": "[시행 2026. 10. 8.] [법률 제21525호, 2026. 4. 7., 타법개정]",
+          "found": 3,
+          "total": 3
+        }
+      ]
+    },
+    "kr-label": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:33.325Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률/제4조",
+          "kind": "law",
+          "ok": true,
+          "seq": "286269",
+          "effective": "2026-11-27",
+          "version": "[시행 2026. 11. 27.] [법률 제21707호, 2026. 5. 26., 일부개정]",
+          "found": 2,
+          "total": 2
+        },
+        {
+          "url": "https://www.law.go.kr/법령/대외무역법/제33조",
+          "kind": "law",
+          "ok": true,
+          "seq": "285575",
+          "effective": "2026-10-22",
+          "version": "[시행 2026. 10. 22.] [법률 제21568호, 2026. 4. 21., 일부개정]",
+          "found": 2,
+          "total": 2
+        }
+      ]
+    },
+    "kr-plant-quarantine": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:33.944Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/식물방역법/제2조",
+          "kind": "law",
+          "ok": true,
+          "seq": "286943",
+          "effective": "2026-06-16",
+          "version": "[시행 2026. 6. 16.] [법률 제21802호, 2026. 6. 16., 일부개정]",
+          "found": 1,
+          "total": 1
+        }
+      ]
+    },
+    "kr-fta-origin": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:35.488Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/자유무역협정의이행을위한관세법의특례에관한법률/제8조",
+          "kind": "law",
+          "ok": true,
+          "seq": "276141",
+          "effective": "2026-01-02",
+          "version": "[시행 2026. 1. 2.] [법률 제21065호, 2025. 10. 1., 타법개정]",
+          "found": 3,
+          "total": 3
+        },
+        {
+          "url": "https://www.law.go.kr/법령/자유무역협정의이행을위한관세법의특례에관한법률/제9조",
+          "kind": "law",
+          "ok": true,
+          "seq": "276141",
+          "effective": "2026-01-02",
+          "version": "[시행 2026. 1. 2.] [법률 제21065호, 2025. 10. 1., 타법개정]",
+          "found": 2,
+          "total": 2
+        },
+        {
+          "url": "https://www.law.go.kr/법령/자유무역협정의이행을위한관세법의특례에관한법률/제15조",
+          "kind": "law",
+          "ok": true,
+          "seq": "276141",
+          "effective": "2026-01-02",
+          "version": "[시행 2026. 1. 2.] [법률 제21065호, 2025. 10. 1., 타법개정]",
+          "found": 2,
+          "total": 2
+        }
+      ]
+    },
+    "kr-customs-docs": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:36.517Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/관세법시행령/제250조",
+          "kind": "law",
+          "ok": true,
+          "seq": "283621",
+          "effective": "2026-07-01",
+          "version": "[시행 2026. 7. 1.] [대통령령 제36140호, 2026. 2. 27., 일부개정]",
+          "found": 5,
+          "total": 5
+        }
+      ]
+    },
+    "kr-halal-marketing": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:37.954Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률/제8조",
+          "kind": "law",
+          "ok": true,
+          "seq": "286269",
+          "effective": "2026-11-27",
+          "version": "[시행 2026. 11. 27.] [법률 제21707호, 2026. 5. 26., 일부개정]",
+          "found": 3,
+          "total": 3
+        },
+        {
+          "url": "https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "b3e12823907e776e132f931fcf36a9e25969bfd943df8b47af405e3d0b1ddf49",
+          "bytes": 3382488
+        }
+      ]
+    },
+    "kr-cosmetic-route": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:39.035Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/법령/수입식품안전관리특별법/제20조",
+          "kind": "law",
+          "ok": true,
+          "seq": "285337",
+          "effective": "2026-10-08",
+          "version": "[시행 2026. 10. 8.] [법률 제21525호, 2026. 4. 7., 타법개정]",
+          "found": 3,
+          "total": 3
+        },
+        {
+          "url": "https://www.law.go.kr/법령/화장품법/제8조",
+          "kind": "law",
+          "ok": true,
+          "seq": "286275",
+          "effective": "2026-11-27",
+          "version": "[시행 2026. 11. 27.] [법률 제21709호, 2026. 5. 26., 일부개정]",
+          "found": 1,
+          "total": 1
+        }
+      ]
+    },
+    "kr-export-co": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:41.121Z",
+      "checks": [
+        {
+          "url": "https://www.law.go.kr/행정규칙/자유무역협정의이행을위한관세법의특례에관한법률사무처리에관한고시/제22조",
+          "kind": "law",
+          "ok": true,
+          "seq": "2100000281514",
+          "effective": "2026-06-30",
+          "version": "자유무역협정의 이행을 위한 관세법의 특례에 관한 법률 사무처리에 관한 고시 · 고시 제2026-42호 · 시행 2026-06-30",
+          "found": 3,
+          "total": 3
+        }
+      ]
+    },
+    "kr-sulfite": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:42.956Z",
+      "checks": [
+        {
+          "url": "https://www.mfds.go.kr/eng/brd/m_15/down.do?brd_id=eng0001&seq=72436&data_tp=A&file_seq=1",
+          "kind": "file",
+          "ok": true,
+          "sha256": "ec24232d5beecf18b58c39ea7949957cf8ded377a84d24c539457d6121d6de33",
+          "bytes": 9985022
+        }
+      ]
+    },
+    "ph-fda-lto": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:43.688Z",
+      "checks": [
+        {
+          "url": "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "fd6d60bf0c5e4af39e09bdc96f079089454681a2c4efec7f61b6fee9e8d01830",
+          "bytes": 1121838
+        }
+      ]
+    },
+    "ph-fda-cpr": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:43.856Z",
+      "checks": [
+        {
+          "url": "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0029.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "fd6d60bf0c5e4af39e09bdc96f079089454681a2c4efec7f61b6fee9e8d01830",
+          "bytes": 1121838
+        }
+      ]
+    },
+    "ph-label": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:43.984Z",
+      "checks": [
+        {
+          "url": "https://www.fda.gov.ph/wp-content/uploads/2021/03/Administrative-Order-No.-2014-0030.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "f4f0f527783584d3973705251d70ba9edff5b4fb61cad3637d2f27d7f6b130f6",
+          "bytes": 690342
+        }
+      ]
+    },
+    "ph-bfar": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:45.139Z",
+      "checks": [
+        {
+          "url": "https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "0d5212eec68f7165ba6d2cd5c61948508229fc9643208f109ccc29ac806ad8f6",
+          "bytes": 11552189
+        }
+      ]
+    },
+    "ph-meat-extract": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:46.229Z",
+      "checks": [
+        {
+          "url": "https://www.da.gov.ph/wp-content/uploads/2022/11/ac06_s2022.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "0d5212eec68f7165ba6d2cd5c61948508229fc9643208f109ccc29ac806ad8f6",
+          "bytes": 11552189
+        }
+      ]
+    },
+    "ph-fda-lto-cos": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:46.826Z",
+      "checks": [
+        {
+          "url": "https://www.fda.gov.ph/wp-content/uploads/2024/04/15.-License-to-Operate-LTO.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "68474ed2b0cf21ee21878b1f461a42bf1fc1d02c2840630acf758c9cc1184333",
+          "bytes": 2870515
+        }
+      ]
+    },
+    "ph-cpn": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:47.308Z",
+      "checks": [
+        {
+          "url": "https://asean.org/wp-content/uploads/2012/10/20707.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "00539045efc5f4eaef5d50aa997c0f29507d90f393764dda8b21c2444a58d7b1",
+          "bytes": 123237
+        }
+      ]
+    },
+    "ph-acd-ingredients": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:47.773Z",
+      "checks": [
+        {
+          "url": "https://asean.org/wp-content/uploads/2012/10/20707.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "00539045efc5f4eaef5d50aa997c0f29507d90f393764dda8b21c2444a58d7b1",
+          "bytes": 123237
+        }
+      ]
+    },
+    "ph-pif": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:47.906Z",
+      "checks": [
+        {
+          "url": "https://asean.org/wp-content/uploads/2012/10/20707.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "00539045efc5f4eaef5d50aa997c0f29507d90f393764dda8b21c2444a58d7b1",
+          "bytes": 123237
+        }
+      ]
+    },
+    "ph-label-cos": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:48.226Z",
+      "checks": [
+        {
+          "url": "https://file.go.gov.sg/appendix-ii-asean-cosmetic-labelling-requirements.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "7c2140eaecf7640c64f432acadeb797bbfad11f7db894b66958e07f4fa79ac1f",
+          "bytes": 35477
+        }
+      ]
+    },
+    "ph-bps": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:48.673Z",
+      "checks": [
+        {
+          "url": "https://bps.dti.gov.ph/product-certification/product-certification-schemes",
+          "kind": "page",
+          "ok": true,
+          "found": 1,
+          "total": 1
+        }
+      ]
+    },
+    "ph-label-consumer": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:49.046Z",
+      "checks": [
+        {
+          "url": "https://bps.dti.gov.ph/component/edocman/225-republic-act-no-7394-consumer-act-of-the-philippines/download",
+          "kind": "file",
+          "ok": true,
+          "sha256": "b72640d6dd39f42fff056bbe7871f5b2da6a5d6a63766ff5fb11c9ec0b1dd7db",
+          "bytes": 253765
+        }
+      ]
+    },
+    "ph-halal": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:49.253Z",
+      "checks": [
+        {
+          "url": "https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "b3e12823907e776e132f931fcf36a9e25969bfd943df8b47af405e3d0b1ddf49",
+          "bytes": 3382488
+        }
+      ]
+    },
+    "ph-halal-cos": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:49.504Z",
+      "checks": [
+        {
+          "url": "https://lpr.adb.org/sites/default/files/2024-07/philippines-ra-10817.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "b3e12823907e776e132f931fcf36a9e25969bfd943df8b47af405e3d0b1ddf49",
+          "bytes": 3382488
+        }
+      ]
+    },
+    "ph-fire-code": {
+      "ok": true,
+      "checkedAt": "2026-11-29T13:42:49.545Z",
+      "checks": [
+        {
+          "url": "https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09514.pdf",
+          "kind": "file",
+          "ok": true,
+          "sha256": "9cb5a50e336d45c7ab1ba196624d1ecf9ce3cfee02f76831eddae9b9ea2f3c82",
+          "bytes": 3466412
+        }
+      ]
+    }
+  },
+  "registers": {
+    "fda": {
+      "freshco-cebu": {
+        "query": "Beeggymen",
+        "checkedAt": "2026-11-29T14:14:55.766Z",
+        "lto": [
+          {
+            "id": "LTO-3000013940882",
+            "kind": "food",
+            "name": "BEEGGYMEN INCORPORATED",
+            "activity": "Manufacturer",
+            "validUntil": "2031-02-12",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [
+          {
+            "id": "FR-4000015925761",
+            "kind": "food",
+            "product": "BANANA CHIPS",
+            "brand": "FRESHCO",
+            "company": "BEEGGYMEN INCORPORATED",
+            "validUntil": "2031-03-14",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000014436017",
+            "kind": "food",
+            "product": "BANANA CHIPS",
+            "brand": "FRESHCO",
+            "company": "BEEGGYMEN TRADE CENTER",
+            "validUntil": "2028-07-11",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 2
+      },
+      "sees-international": {
+        "query": "See's International",
+        "checkedAt": "2026-11-29T14:15:07.333Z",
+        "lto": [
+          {
+            "id": "LTO-3000006363234",
+            "kind": "food",
+            "name": "See's International Food Manufacturing Corporation",
+            "activity": "Food Manufacturer",
+            "validUntil": "2037-08-24",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000014099442",
+            "kind": "food",
+            "name": "SEE'S INTERNATIONAL FOOD MANUFACTURING CORPORATION",
+            "activity": "Food Manufacturer",
+            "validUntil": "2030-03-27",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 2,
+        "cpr": [
+          {
+            "id": "FR-2556264",
+            "kind": "food",
+            "product": "SWEETENED BANANA CHIPS (CRINKLE CUT)",
+            "brand": "Gold Chips",
+            "company": "See's International Food Manufacturing Corporation",
+            "validUntil": "2031-10-08",
+            "cancelled": false
+          },
+          {
+            "id": "FR-2555760",
+            "kind": "food",
+            "product": "SWEETENED BANANA CHIPS (DICE)",
+            "brand": "Gold Chips",
+            "company": "See's International Food Manufacturing Corporation",
+            "validUntil": "2031-09-28",
+            "cancelled": false
+          },
+          {
+            "id": "FR-2555342",
+            "kind": "food",
+            "product": "SWEETENED BANANA CHIPS (LONG CUT)",
+            "brand": "GOLD CHIPS",
+            "company": "See's International Food Manufacturing Corporation",
+            "validUntil": "2031-09-23",
+            "cancelled": false
+          },
+          {
+            "id": "FR-2555596",
+            "kind": "food",
+            "product": "SWEETENED BANANA CHIPS (BROKEN)",
+            "brand": "Gold Chips",
+            "company": "See's International Food Manufacturing Corporation",
+            "validUntil": "2031-09-20",
+            "cancelled": false
+          },
+          {
+            "id": "FR-1997140",
+            "kind": "food",
+            "product": "SWEETENED BANANA CHIPS NO FLAVOR",
+            "brand": "Gold Chips",
+            "company": "See's International Food Manufacturing Corporation",
+            "validUntil": "2031-07-24",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 7
+      },
+      "four-seasons-fruits": {
+        "query": "Four Seasons Fruits",
+        "checkedAt": "2026-11-29T14:15:18.820Z",
+        "lto": [
+          {
+            "id": "LTO-3000014483911",
+            "kind": "food",
+            "name": "Four Seasons Fruits Corporation",
+            "activity": "Manufacturer",
+            "validUntil": "2037-05-13",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [
+          {
+            "id": "FR-4000008249605",
+            "kind": "food",
+            "product": "BANANA CHIPS ( FOR EXPORT MARKET)",
+            "brand": "--",
+            "company": "FOUR SEASONS FRUITS CORPORATION",
+            "validUntil": "2031-08-29",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 1
+      },
+      "three-sisters": {
+        "query": "THREE SISTERS",
+        "checkedAt": "2026-11-29T14:15:30.272Z",
+        "lto": [
+          {
+            "id": "LTO-3000012055011",
+            "kind": "food",
+            "name": "THREE SISTERS HOME MADE BANANA CHIPS",
+            "activity": "Manufacturer",
+            "validUntil": "2030-11-25",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [
+          {
+            "id": "FR-4000012908068",
+            "kind": "food",
+            "product": "UNSWEETENED HOME MADE BANANA CHIPS",
+            "brand": "3 SISTERS",
+            "company": "THREE SISTERS HOME MADE BANANA CHIPS",
+            "validUntil": "2029-06-10",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 1
+      },
+      "7d-food": {
+        "query": "FPD Food",
+        "checkedAt": "2026-11-29T14:15:41.925Z",
+        "lto": [
+          {
+            "id": "LTO-3000013791480",
+            "kind": "food",
+            "name": "FPD FOOD INTERNATIONAL, INC.",
+            "activity": "Manufacturer",
+            "validUntil": "2029-07-13",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000012924908",
+            "kind": "food",
+            "name": "FPD FOOD INTERNATIONAL, INC.",
+            "activity": "Manufacturer",
+            "validUntil": "2029-07-13",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000001202338",
+            "kind": "food",
+            "name": "FPD FOOD INTERNATIONAL INC.",
+            "activity": "Manufacturer",
+            "validUntil": "2029-04-18",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 3,
+        "cpr": [
+          {
+            "id": "FR-2635985",
+            "kind": "food",
+            "product": "CHILI DRIED MANGOES (SPICY)",
+            "brand": "7D",
+            "company": "FPD FOOD INTERNATIONAL, INC.",
+            "validUntil": "2031-10-04",
+            "cancelled": false
+          },
+          {
+            "id": "FR-2176370",
+            "kind": "food",
+            "product": "DRIED MANGOES + WHITE CHOCOLATE ENROBED",
+            "brand": "7D",
+            "company": "FPD FOOD INTERNATIONAL, INC.",
+            "validUntil": "2031-07-21",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000014544233",
+            "kind": "food",
+            "product": "MANGORIND CANDY",
+            "brand": "7D",
+            "company": "FPD FOOD INTERNATIONAL INC.",
+            "validUntil": "2031-06-02",
+            "cancelled": false
+          },
+          {
+            "id": "FR-1976246",
+            "kind": "food",
+            "product": "MANGO NECTAR",
+            "brand": "7D",
+            "company": "FPD FOOD INTERNATIONAL, INC.",
+            "validUntil": "2031-06-02",
+            "cancelled": false
+          },
+          {
+            "id": "FR-1921708",
+            "kind": "food",
+            "product": "DRIED MANGOES AND PINEAPPLE MIX",
+            "brand": "7D",
+            "company": "FPD FOOD INTERNATIONAL, INC.",
+            "validUntil": "2031-05-05",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 12
+      },
+      "freshco-cebu-mango": {
+        "query": "Beeggymen",
+        "checkedAt": "2026-11-29T14:15:42.836Z",
+        "lto": [
+          {
+            "id": "LTO-3000013940882",
+            "kind": "food",
+            "name": "BEEGGYMEN INCORPORATED",
+            "activity": "Manufacturer",
+            "validUntil": "2031-02-12",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [
+          {
+            "id": "FR-4000016032624",
+            "kind": "food",
+            "product": "CHOCOLATE MANGO",
+            "brand": "FRESHCO",
+            "company": "BEEGGYMEN INCORPORATED",
+            "validUntil": "2031-05-21",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000015920320",
+            "kind": "food",
+            "product": "DRIED GREEN MANGOES",
+            "brand": "FRESHCO",
+            "company": "BEEGGYMEN INCORPORATED",
+            "validUntil": "2031-04-15",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000015936475",
+            "kind": "food",
+            "product": "CHOCOLATE MANGO ROLL (MANGO ROLLS COATED WITH DARK CHOCOLATE)",
+            "brand": "FRESHCO",
+            "company": "BEEGGYMEN INCORPORATED",
+            "validUntil": "2031-04-14",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000016002911",
+            "kind": "food",
+            "product": "DRIED MANGO",
+            "brand": "FRESHCO",
+            "company": "BEEGGYMEN INCORPORATED",
+            "validUntil": "2031-04-14",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000015938208",
+            "kind": "food",
+            "product": "MANGO PUREE",
+            "brand": "FRESHCO",
+            "company": "BEEGGYMEN INCORPORATED",
+            "validUntil": "2031-04-07",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 13
+      },
+      "franklin-baker": {
+        "query": "Franklin Baker",
+        "checkedAt": "2026-11-29T14:15:54.281Z",
+        "lto": [
+          {
+            "id": "CFRR-RXI-FT-482408",
+            "kind": "food",
+            "name": "Franklin Baker, Incorporated",
+            "activity": "Trader",
+            "validUntil": "2037-12-22",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000005657767",
+            "kind": "food",
+            "name": "Franklin Baker Company of the Philippines",
+            "activity": "Manufacturer",
+            "validUntil": "2037-02-20",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000012673594",
+            "kind": "food",
+            "name": "Franklin Baker, Incorporated",
+            "activity": "Manufacturer",
+            "validUntil": "2027-12-02",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000008761320",
+            "kind": "food",
+            "name": "Franklin Baker, Incorporated",
+            "activity": "Manufacturer",
+            "validUntil": "2027-12-02",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000002324460",
+            "kind": "food",
+            "name": "Franklin Baker Company of the Philippines",
+            "activity": "Manufacturer",
+            "validUntil": "2026-12-16",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 5,
+        "cpr": [
+          {
+            "id": "FR-4000014979770",
+            "kind": "food",
+            "product": "VIRGIN COCONUT OIL (FOOD SUPPLEMENT DRY PROCESS)",
+            "brand": "FRANKLIN BAKER",
+            "company": "FRANKLIN BAKER, INCORPORATED",
+            "validUntil": "2030-09-15",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000014813672",
+            "kind": "food",
+            "product": "VIRGIN COCONUT OIL ORGANIC (FOR EXPORT MARKET ONLY)",
+            "brand": "FRANKLIN BAKER",
+            "company": "FRANKLIN BAKER COMPANY OF THE PHILIPPINES",
+            "validUntil": "2030-07-30",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000014907780",
+            "kind": "food",
+            "product": "VIRGIN COCONUT OIL ORGANIC",
+            "brand": "FRANKLIN BAKER",
+            "company": "FRANKLIN BAKER COMPANY OF THE PHILIPPINES",
+            "validUntil": "2030-07-30",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000014793390",
+            "kind": "food",
+            "product": "VIRGIN COCONUT OIL (FOR EXPORT MARKET ONLY)",
+            "brand": "FRANKLIN BAKER",
+            "company": "FRANKLIN BAKER COMPANY OF THE PHILIPPINES",
+            "validUntil": "2030-07-24",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000015852544",
+            "kind": "food",
+            "product": "VIRGIN COCONUT OIL",
+            "brand": "FRANKLIN BAKER",
+            "company": "FRANKLIN BAKER COMPANY OF THE PHILIPPINES",
+            "validUntil": "2029-03-06",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 6
+      },
+      "peter-paul": {
+        "query": "Peter Paul Philippine",
+        "checkedAt": "2026-11-29T14:16:05.422Z",
+        "lto": [
+          {
+            "id": "LTO-3000015626533",
+            "kind": "food",
+            "name": "Peter Paul Philippine Corporation",
+            "activity": "Manufacturer",
+            "validUntil": "2030-11-19",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000013127685",
+            "kind": "food",
+            "name": "PETER PAUL PHILIPPINE CORPORATION",
+            "activity": "Manufacturer",
+            "validUntil": "2030-03-16",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 2,
+        "cpr": [
+          {
+            "id": "FR-4000007980716",
+            "kind": "food",
+            "product": "REFINED ORGANIC COCONUT OIL (FOR EXPORT MARKET ONLY)",
+            "brand": "COCO ROAD",
+            "company": "PETER PAUL PHILIPPINE CORPORATION",
+            "validUntil": "2031-01-09",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000013058487",
+            "kind": "food",
+            "product": "ORGANIC EXTRA VIRGIN COCONUT OIL (FOR EXPORT MARKET ONLY)",
+            "brand": "COCO ROAD",
+            "company": "PETER PAUL PHILIPPINE CORPORATION",
+            "validUntil": "2029-07-03",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000012680917",
+            "kind": "food",
+            "product": "VIRGIN COCONUT OIL (FOR EXPORT MARKET ONLY)",
+            "brand": "PETER PAUL",
+            "company": "PETER PAUL PHILIPPINE CORPORATION",
+            "validUntil": "2029-06-06",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000012597570",
+            "kind": "food",
+            "product": "ORGANIC REFINED BLEACHED DEODORIZED COCONUT OIL (FOR EXPORT MARKET ONLY)",
+            "brand": "PETER PAUL",
+            "company": "PETER PAUL PHILIPPINE CORPORATION",
+            "validUntil": "2029-04-08",
+            "cancelled": false
+          },
+          {
+            "id": "FR-4000012309643",
+            "kind": "food",
+            "product": "ORGANIC COCONUT OIL (FOR EXPORT MARKET ONLY)",
+            "brand": "MEMBER'S SELECTION",
+            "company": "PETER PAUL PHILIPPINE CORPORATION",
+            "validUntil": "2029-02-08",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 9
+      },
+      "sm-markets": {
+        "query": "Supervalue",
+        "checkedAt": "2026-11-29T14:16:18.441Z",
+        "lto": [
+          {
+            "id": "CFRR-NCR-FW-223597",
+            "kind": "food",
+            "name": "SUPERVALUE INC.",
+            "activity": "Distributor",
+            "validUntil": "2031-03-08",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "pk-oriental": {
+        "query": "PK Oriental",
+        "checkedAt": "2026-11-29T14:16:29.887Z",
+        "lto": [
+          {
+            "id": "CFRR-RIVA-FI/W-801679",
+            "kind": "food",
+            "name": "PK ORIENTAL TRADING INC.",
+            "activity": "Distributor",
+            "validUntil": "2030-10-31",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "metro-retail": {
+        "query": "Metro Retail",
+        "checkedAt": "2026-11-29T14:16:42.887Z",
+        "lto": [
+          {
+            "id": "CFRR-RVII-FT-101507",
+            "kind": "food",
+            "name": "Metro Retail Stores Group, Inc.",
+            "activity": "Trader",
+            "validUntil": "2028-05-25",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "puregold": {
+        "query": "Puregold",
+        "checkedAt": "2026-11-29T14:16:54.298Z",
+        "lto": [
+          {
+            "id": "CFRR-NCR-FI/W-333218",
+            "kind": "food",
+            "name": "PUREGOLD PRICE CLUB, INC.",
+            "activity": "Distributor",
+            "validUntil": "2031-01-16",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "watsons-ph": {
+        "query": "Watsons Personal Care",
+        "checkedAt": "2026-11-29T14:17:07.559Z",
+        "lto": [],
+        "ltoTotal": 0,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "robinsons-retail": {
+        "query": "Robinson's Supermarket",
+        "checkedAt": "2026-11-29T14:17:19.033Z",
+        "lto": [
+          {
+            "id": "LTO-3000006365171",
+            "kind": "cosmetics",
+            "name": "ROBINSON'S SUPERMARKET CORPORATION doing business under the name and style of JAYNITH'S SUPERMART, ROBINSONS SUPERMARKET, ROBINSONS GO MART, ROBINSONS EASYMART and ROBINSONS SELECTIONS",
+            "activity": "Cosmetic Importer|Exporter|Wholesaler",
+            "validUntil": "2027-08-26",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "puregold-ramen": {
+        "query": "Puregold",
+        "checkedAt": "2026-11-29T14:17:19.034Z",
+        "lto": [
+          {
+            "id": "CFRR-NCR-FI/W-333218",
+            "kind": "food",
+            "name": "PUREGOLD PRICE CLUB, INC.",
+            "activity": "Distributor",
+            "validUntil": "2031-01-16",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "sm-markets-ramen": {
+        "query": "Supervalue",
+        "checkedAt": "2026-11-29T14:17:19.034Z",
+        "lto": [
+          {
+            "id": "CFRR-NCR-FW-223597",
+            "kind": "food",
+            "name": "SUPERVALUE INC.",
+            "activity": "Distributor",
+            "validUntil": "2031-03-08",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 1,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "robinsons-ramen": {
+        "query": "Robinson's Supermarket",
+        "checkedAt": "2026-11-29T14:17:19.964Z",
+        "lto": [
+          {
+            "id": "CFRR-NCR-FI/E/W-213278",
+            "kind": "food",
+            "name": "ROBINSON'S SUPERMARKET CORPORATION",
+            "activity": "Distributor",
+            "validUntil": "2027-02-10",
+            "cancelled": false
+          },
+          {
+            "id": "CFRR-NCR-FT-235254",
+            "kind": "food",
+            "name": "ROBINSON'S SUPERMARKET CORPORATION Doing business under the name and style of Jaynith's Supermart, Robinsons Supermarket, Robinsons Go Mart, Robinsons Easymart and Robinsons Selections",
+            "activity": "Trader",
+            "validUntil": "2027-02-10",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 2,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "snr": {
+        "query": "Kareila",
+        "checkedAt": "2026-11-29T14:17:33.401Z",
+        "lto": [
+          {
+            "id": "CFRR-NCR-FI/W-462896",
+            "kind": "food",
+            "name": "KAREILA MANAGEMENT CORPORATION",
+            "activity": "Distributor",
+            "validUntil": "2028-01-08",
+            "cancelled": false
+          },
+          {
+            "id": "CFRR-NCR-FT-1295371",
+            "kind": "food",
+            "name": "KAREILA MANAGEMENT CORPORATION",
+            "activity": "Trader",
+            "validUntil": "2037-05-08",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000011644681",
+            "kind": "food",
+            "name": "KAREILA MANAGEMENT CORPORATION",
+            "activity": "Manufacturer",
+            "validUntil": "2031-11-07",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000003331287",
+            "kind": "food",
+            "name": "KAREILA MANAGEMENT CORPORATION",
+            "activity": "Manufacturer",
+            "validUntil": "2031-11-05",
+            "cancelled": false
+          },
+          {
+            "id": "LTO-3000011660072",
+            "kind": "food",
+            "name": "KAREILA MANAGEMENT CORPORATION",
+            "activity": "Manufacturer",
+            "validUntil": "2031-10-24",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 38,
+        "cpr": [],
+        "cprTotal": 0
+      },
+      "fdi": {
+        "query": "Federated Distributors",
+        "checkedAt": "2026-11-29T14:17:44.669Z",
+        "lto": [
+          {
+            "id": "CFRR-NCR-FI/E/W-202971",
+            "kind": "food",
+            "name": "FEDERATED DISTRIBUTORS INC.",
+            "activity": "Distributor",
+            "validUntil": "2032-01-29",
+            "cancelled": false
+          },
+          {
+            "id": "CFRR-NCR-FT-128681",
+            "kind": "food",
+            "name": "FEDERATED DISTRIBUTORS, INC.",
+            "activity": "Trader",
+            "validUntil": "2030-01-24",
+            "cancelled": false
+          }
+        ],
+        "ltoTotal": 2,
+        "cpr": [],
+        "cprTotal": 0
+      }
+    },
+    "dart": {
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000224": {
+        "checkedAt": "2026-11-29T14:17:45.830Z",
+        "corpCode": "01153956",
+        "filing": "컬리/분기보고서/2026.11.10",
+        "name": "주식회사 컬리",
+        "nameEn": "Kurly Inc.",
+        "shortName": "컬리",
+        "ceo": "김슬아",
+        "corpClass": "기타법인",
+        "corpNo": "110111-5603504",
+        "bizNo": "261-81-23567",
+        "address": "서울특별시 강남구 테헤란로 133 (역삼동, 한국타이어빌딩) 18층",
+        "homepage": "www.kurly.com",
+        "industry": "통신 판매업",
+        "founded": "2014-12-31"
+      },
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000072": {
+        "checkedAt": "2026-11-29T14:17:46.400Z",
+        "corpCode": "00259572",
+        "filing": "코스트코코리아/감사보고서/2026.11.17",
+        "name": "(주)코스트코 코리아",
+        "nameEn": "Costco wholesale Korea",
+        "shortName": "코스트코코리아",
+        "ceo": "조민수",
+        "corpClass": "기타법인",
+        "corpNo": "110111-1549728",
+        "bizNo": "107-81-63829",
+        "address": "경기도 광명시 일직로 40 코스트코코리아 본사",
+        "homepage": "www.costco.co.kr",
+        "industry": "종합 소매업",
+        "founded": "1998-05-26"
+      },
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001087": {
+        "checkedAt": "2026-11-29T14:17:47.299Z",
+        "corpCode": "00872984",
+        "filing": "이마트/분기보고서/2026.11.16",
+        "name": "(주)이마트",
+        "nameEn": "E-MART Inc.",
+        "shortName": "이마트",
+        "ceo": "한채양",
+        "corpClass": "유가증권시장",
+        "corpNo": "110111-4594952",
+        "bizNo": "206-86-50913",
+        "address": "서울특별시 중구 세종대로7길 37",
+        "homepage": "emartcompany.com/ko/main.do",
+        "industry": "종합 소매업",
+        "founded": "2011-05-03"
+      },
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000895": {
+        "checkedAt": "2026-11-29T14:17:48.530Z",
+        "corpCode": "00127954",
+        "filing": "CJ프레시웨이/분기보고서/2026.11.16",
+        "name": "씨제이프레시웨이(주)",
+        "nameEn": "CJ Freshway Corporation",
+        "shortName": "CJ프레시웨이",
+        "ceo": "이건일",
+        "corpClass": "코스닥시장",
+        "corpNo": "180111-0083442",
+        "bizNo": "603-81-11270",
+        "address": "경기도 용인시 기흥구 기곡로 32",
+        "homepage": "www.cjfreshway.com",
+        "industry": "가공식품 도매업",
+        "founded": "1988-10-27"
+      },
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001508": {
+        "checkedAt": "2026-11-29T14:17:49.199Z",
+        "corpCode": "00939331",
+        "filing": "한국콜마/분기보고서/2026.11.16",
+        "name": "한국콜마(주)",
+        "nameEn": "KOLMAR KOREA CO.,LTD",
+        "shortName": "한국콜마",
+        "ceo": "최현규",
+        "corpClass": "유가증권시장",
+        "corpNo": "164711-0030756",
+        "bizNo": "307-81-38444",
+        "address": "세종특별자치시 전의면 덕고개길 12-11",
+        "homepage": "https://www.kolmar.co.kr/",
+        "industry": "화장품 제조업",
+        "founded": "2012-10-02"
+      },
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260409003126": {
+        "checkedAt": "2026-11-29T14:17:49.785Z",
+        "corpCode": "01149847",
+        "filing": "성경식품/감사보고서/2026.04.09",
+        "name": "주식회사성경식품",
+        "nameEn": "SUNG GYUNG FOOD CO.",
+        "shortName": "성경식품",
+        "ceo": "김지훈",
+        "corpClass": "기타법인",
+        "corpNo": "160111-0398746",
+        "bizNo": "318-81-06151",
+        "address": "대전광역시 대덕구 신탄진로 351 1층(와동)",
+        "homepage": "https://brand.naver.com/sgkimmall",
+        "industry": "수산식물 가공 및 저장 처리업",
+        "founded": "2015-01-01"
+      },
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001208": {
+        "checkedAt": "2026-11-29T14:17:50.465Z",
+        "corpCode": "01009789",
+        "filing": "코스맥스/분기보고서/2026.11.13",
+        "name": "코스맥스(주)",
+        "nameEn": "COSMAX, INC.",
+        "shortName": "코스맥스",
+        "ceo": "최경, 이병만",
+        "corpClass": "유가증권시장",
+        "corpNo": "134811-0294273",
+        "bizNo": "143-81-19635",
+        "address": "경기도 화성시 향남읍 제약공단1길 27, 2길 46",
+        "homepage": "www.cosmax.com",
+        "industry": "화장품 제조업",
+        "founded": "2014-03-03"
+      },
+      "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002161": {
+        "checkedAt": "2026-11-29T14:17:51.149Z",
+        "corpCode": "00759513",
+        "filing": "LX하우시스/분기보고서/2026.11.16",
+        "name": "(주)엘엑스하우시스",
+        "nameEn": "LX HAUSYS, LTD.",
+        "shortName": "LX하우시스",
+        "ceo": "노진서",
+        "corpClass": "유가증권시장",
+        "corpNo": "110111-4071207",
+        "bizNo": "107-87-18122",
+        "address": "서울특별시 종로구 새문안로 58 LX광화문빌딩",
+        "homepage": "www.lxhausys.com",
+        "industry": "건축용 플라스틱제품 제조업",
+        "founded": "2009-04-02"
+      }
+    }
+  },
+  "schedules": {
+    "Incheon→Manila": {
+      "checkedAt": "2026-11-29T13:57:00.187Z",
+      "url": "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3",
+      "transits": [
+        10
+      ],
+      "ok": true
+    },
+    "Manila→Incheon": {
+      "checkedAt": "2026-11-29T13:57:00.189Z",
+      "url": "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ph3",
+      "transits": [
+        11,
+        9
+      ],
+      "ok": true
+    },
+    "Davao→Busan": {
+      "checkedAt": "2026-11-29T13:57:00.347Z",
+      "url": "https://www.maersk.com/local-information/intra-asia-pacific-shipping-routes/ia5",
+      "transits": [
+        9
+      ],
+      "ok": true
     }
   }
 }

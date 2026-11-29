@@ -7,7 +7,7 @@
  * endpoints: every connector below uses a published API.
  *
  *   node scripts/sync-official-data.mjs                  # all keyless sources (Comtrade, WITS, link check)
- *   node scripts/sync-official-data.mjs --only=wits      # one source: comtrade | wits | links | kcs | kcci | psa
+ *   node scripts/sync-official-data.mjs --only=wits      # one source: comtrade | wits | links | kcs | kcci | psa | laws | registers | schedules
  *   DATA_GO_KR_SERVICE_KEY=... node scripts/sync-official-data.mjs   # + Korea Customs monthly trade & FX
  *   COMTRADE_API_KEY=...                                  # uses the full Comtrade API (higher limits)
  *   (both keys can also be saved on the /admin page; environment variables win)
@@ -19,6 +19,8 @@
  *  - 관세청 품목별 국가별 수출입실적  https://apis.data.go.kr/1220000/nitemtrade/getNitemtradeList (key)
  *  - 관세청 관세환율정보            https://apis.data.go.kr/1220000/retrieveTrifFxrtInfo/getRetrieveTrifFxrtInfo (key)
  *  - Link check of every URL in src/data/kr-ph-trade-db.ts
+ *  - Laws: the text in force on law.go.kr for every legal basis, plus unchanged-file checks (scripts/laws.mjs)
+ *  - Registers: Philippine FDA licences and product registrations, DART company overviews (scripts/registers.mjs)
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -27,6 +29,10 @@ import { readSettings } from '../src/lib/settings/core.mjs';
 import { CARRY_OVER_DAYS, mergeLinkResult } from './link-state.mjs';
 import { KCCI_URL, parseKcci } from './kcci.mjs';
 import { countryQuery, PSA_BASE, PSA_LINES, sumByPrefix, tableForYear, unitValue } from './psa.mjs';
+import { checkLawSpec } from './laws.mjs';
+import { checkDart, checkFda } from './registers.mjs';
+import { checkSchedule, getLargeHeaders } from './schedules.mjs';
+import { createJiti } from 'jiti';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -114,18 +120,19 @@ const partnerInfo = (code) => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 
-async function getText(url, { headers = {}, timeoutMs = 25_000, retries = 2, method = 'GET', body } = {}) {
+async function getText(url, { headers = {}, timeoutMs = 25_000, retries = 2, method = 'GET', body, binary = false } = {}) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const res = await fetch(url, { method, body, headers: { 'User-Agent': UA, ...headers }, signal: ctrl.signal });
-      const text = await res.text();
+      const buf = binary ? Buffer.from(await res.arrayBuffer()) : undefined;
+      const text = binary ? '' : await res.text();
       if (res.status === 429 && attempt < retries) {
         await sleep(3000 * (attempt + 1));
         continue;
       }
-      return { status: res.status, text };
+      return { status: res.status, text, ...(binary ? { buf } : {}) };
     } catch (e) {
       if (attempt === retries) return { status: 0, text: '', error: e.name === 'AbortError' ? 'timeout' : e.cause?.code || e.message };
       await sleep(1500);
@@ -665,6 +672,120 @@ async function syncPsa(snapshot) {
 }
 
 // ---------------------------------------------------------------------------
+// Laws in force (law.go.kr) and unchanged official files — see laws.mjs and src/data/official/legal-bases.ts
+// ---------------------------------------------------------------------------
+const jiti = createJiti(import.meta.url, { alias: { '@': path.join(ROOT, 'src') } });
+const fetchFor = (opts) => getText(opts.url, { headers: { Accept: opts.accept ?? 'text/html,application/pdf,*/*' }, timeoutMs: opts.timeoutMs ?? 60_000, retries: 1, binary: !!opts.binary });
+
+async function syncLaws(snapshot) {
+  const { LAW_CHECKS } = await jiti.import(path.join(ROOT, 'src/data/official/legal-bases.ts'));
+  const prev = snapshot.laws ?? {};
+  const laws = {};
+  const cache = new Map();
+  const get = (url, opts) => fetchFor({ ...opts, url });
+  let ok = 0;
+  const errors = [];
+  for (const [id, specs] of Object.entries(LAW_CHECKS)) {
+    const checks = [];
+    for (const spec of specs) checks.push(await checkLawSpec(spec, get, cache));
+    const unreachable = checks.some((c) => c.transient);
+    // no answer from this network says nothing about the law: keep the last answered result (marked as kept)
+    if (unreachable && prev[id] && !prev[id].kept) {
+      laws[id] = { ...prev[id], kept: true };
+      errors.push(`${id}: ${checks.find((c) => c.error)?.error} — kept the check of ${prev[id].checkedAt}`);
+      continue;
+    }
+    const allOk = checks.every((c) => c.ok);
+    if (allOk) ok++;
+    else errors.push(`${id}: ${checks.filter((c) => !c.ok).map((c) => c.error ?? `missing ${(c.missing ?? []).length} of ${c.total}`).join('; ')}`);
+    laws[id] = { ok: allOk, checkedAt: new Date().toISOString(), checks };
+  }
+  snapshot.laws = laws;
+  const n = Object.keys(LAW_CHECKS).length;
+  snapshot.sources.laws = { status: ok === n ? 'ok' : ok ? 'partial' : 'error', fetchedAt: new Date().toISOString(), counts: { matched: ok, entries: n }, errors };
+  log(`  laws: ${ok}/${n} entries match their official text`);
+  for (const e of errors) log(`    ! ${e}`);
+}
+
+// ---------------------------------------------------------------------------
+// Official registers: Philippine FDA licences / product registrations, DART company overviews (registers.mjs)
+// ---------------------------------------------------------------------------
+async function syncRegisters(snapshot) {
+  const { PH_FDA } = await jiti.import(path.join(ROOT, 'src/data/official/registers.ts'));
+  const prev = snapshot.registers ?? {};
+  const errors = [];
+  const get = (url, opts) => fetchFor({ ...opts, url });
+  const fda = {};
+  const byQuery = new Map();
+  for (const [partnerId, spec] of Object.entries(PH_FDA)) {
+    // one search per query (several partners share one company), answers reused
+    const key = JSON.stringify([spec.query, spec.names, spec.licences, spec.products]);
+    let r = byQuery.get(key);
+    if (!r) {
+      r = await checkFda(spec, get);
+      byQuery.set(key, r);
+      await sleep(800);
+    }
+    if (r.error) {
+      errors.push(`fda ${partnerId}: ${r.error}${prev.fda?.[partnerId] ? ' — kept previous' : ''}`);
+      if (prev.fda?.[partnerId]) fda[partnerId] = prev.fda[partnerId];
+      continue;
+    }
+    fda[partnerId] = { query: spec.query, checkedAt: new Date().toISOString(), ...r };
+    log(`  fda ${partnerId}: ${r.lto.length} LTO, ${r.cprTotal} product registrations`);
+  }
+  const db = await readFile(DB_FILE, 'utf8');
+  const filings = [...new Set([...db.matchAll(/url: '(https:\/\/dart\.fss\.or\.kr\/dsaf001\/main\.do\?rcpNo=\d+)'/g)].map((m) => m[1]))];
+  const dart = {};
+  for (const url of filings) {
+    const r = await checkDart(url, get);
+    await sleep(500);
+    if (r.error) {
+      errors.push(`dart ${url}: ${r.error}${prev.dart?.[url] ? ' — kept previous' : ''}`);
+      if (prev.dart?.[url]) dart[url] = prev.dart[url];
+      continue;
+    }
+    dart[url] = { checkedAt: new Date().toISOString(), ...r };
+    log(`  dart ${r.name} (${r.bizNo ?? r.corpNo}) · ${r.filing ?? ''}`);
+  }
+  snapshot.registers = { fda, dart };
+  const counts = { fda: Object.keys(fda).length, fdaSpecs: Object.keys(PH_FDA).length, dart: Object.keys(dart).length, dartFilings: filings.length };
+  snapshot.sources.registers = { status: errors.length ? (counts.fda || counts.dart ? 'partial' : 'error') : 'ok', fetchedAt: new Date().toISOString(), counts, errors };
+  for (const e of errors) log(`    ! ${e}`);
+}
+
+// ---------------------------------------------------------------------------
+// Carrier service pages behind the cross-checked lanes (schedules.mjs, public-checks.ts LANE_SCHEDULES with stops)
+// ---------------------------------------------------------------------------
+async function syncSchedules(snapshot) {
+  const { LANE_SCHEDULES } = await jiti.import(path.join(ROOT, 'src/data/official/public-checks.ts'));
+  const prev = snapshot.schedules ?? {};
+  const out = {};
+  const errors = [];
+  const pages = new Map();
+  const get = async (url) => {
+    if (!pages.has(url)) pages.set(url, await getLargeHeaders(url, { userAgent: UA }));
+    return pages.get(url);
+  };
+  for (const [lane, sc] of Object.entries(LANE_SCHEDULES)) {
+    if (!sc.stops) continue;
+    const r = await checkSchedule(sc, get);
+    if (r.error) {
+      errors.push(`${lane}: ${r.error}${r.transient && prev[lane] ? ' — kept previous' : ''}`);
+      if (r.transient && prev[lane]) out[lane] = prev[lane];
+      continue;
+    }
+    out[lane] = { checkedAt: new Date().toISOString(), url: sc.url, transits: r.transits, ok: r.ok };
+    log(`  schedule ${lane} (${sc.carrier} ${sc.service}): ${r.transits.join('/') || 'no call'} days${r.ok ? '' : ` — recorded ${sc.transitDays}, changed`}`);
+  }
+  snapshot.schedules = out;
+  const n = Object.values(LANE_SCHEDULES).filter((s) => s.stops).length;
+  const okN = Object.values(out).filter((v) => v.ok).length;
+  snapshot.sources.schedules = { status: okN === n ? 'ok' : okN ? 'partial' : 'error', fetchedAt: new Date().toISOString(), counts: { matched: okN, lanes: n }, errors };
+  for (const e of errors) log(`    ! ${e}`);
+}
+
+// ---------------------------------------------------------------------------
 async function main() {
   let snapshot;
   try {
@@ -680,6 +801,9 @@ async function main() {
   if (want('kcs')) await syncKcs(snapshot);
   if (want('kcci')) await syncKcci(snapshot);
   if (want('psa')) await syncPsa(snapshot);
+  if (want('laws')) await syncLaws(snapshot);
+  if (want('registers')) await syncRegisters(snapshot);
+  if (want('schedules')) await syncSchedules(snapshot);
   if (want('links')) await syncLinks(snapshot);
   await validateOverrides(snapshot);
   if (snapshot.sources.overrides?.status === 'error') {

@@ -26,9 +26,10 @@ const before = scoreOf();
 const verifiedOf = () => db.getProduct(product.id)!.verification!.counts.verified;
 const verifiedBefore = verifiedOf();
 const reqItem = () => db.getProduct(product.id)!.verification!.items.find((i) => i.key === `req:${product.requirements[0].id}`)!;
-// the starting level is the seed or, when its law was matched in an official text, a cross-check — never verified
+// the starting level comes from the data and the automatic checks (seed, cross-check, or official when the law was
+// re-read in force) — never verified
 const reqBase = reqItem().level;
-ok('requirement starts below verified', reqBase === 'seed' || reqBase === 'crosscheck');
+ok('requirement does not start as verified', reqBase !== 'verified');
 
 const entry = { productId: product.id, target: { type: 'requirement', id: product.requirements[0].id }, source: 'Law firm review memo', reference: 'MEMO-2026-118', verifiedBy: 'Partner law firm (PH)', verifiedAt: today };
 

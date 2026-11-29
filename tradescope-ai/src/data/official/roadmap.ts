@@ -116,16 +116,17 @@ export const ROADMAP: RoadmapItem[] = [
   },
   {
     id: 'regulation',
-    status: 'checked',
+    status: 'live',
     categories: ['requirements'],
-    title: b('통관·인증 요건 근거 법령', 'Legal basis of permits & customs requirements'),
+    title: b('통관·인증 요건 근거 법령 — 현행 원문 자동 대조', 'Legal basis of permits & customs requirements — automatic check against the law in force'),
     now: b(
-      '요건마다 근거 법령·조항을 공식 원문(국가법령정보센터·식약처, 필리핀 FDA·농업부·DTI·재무부, 아세안 사무국 등)에서 인용해 「교차검증」 — 모든 요건 대조 완료. 한국 할랄 마케팅은 의무 법령은 없지만 문구의 사실 주장(PAB 인정 — RA 10817 제9조, 거짓·기만 표시 금지 — 식품표시광고법 제8조)을 대조. 원문과 다르던 문구(해외제조업소 등록 기한, CPR 단위, BOC 수입자 인증, 할랄 인증기관 인정 주체 등)도 정정',
-      'Each requirement quotes its law from an official text (law.go.kr, MFDS, PH FDA, DA, DTI, DOF, ASEAN…) and shows as a cross-check — every requirement is now matched. Korean halal marketing has no mandatory law, but its factual claims (PAB accreditation — RA 10817 Sec. 9; no false or deceptive labelling — Food Labeling Act Art. 8) are matched. Claims that differed from the texts were corrected (including who accredits halal bodies)',
+      '요건마다 근거 법령·조항을 공식 원문에서 인용하고, 주간 데이터 동기화가 국가법령정보센터에서 「지금 시행 중인」 판을 받아 인용 문구가 해당 조문에 그대로 있는지 대조(한국 법령·고시 15개 조문, 2026-11-29 전부 일치 — 11-27 개정 식품표시광고법 포함). 일치하면 「공식 출처」, 개정으로 문구가 사라지면 자동으로 시드로 내려가고 충돌로 표시. 필리핀·아세안 원문(PDF)은 대조 당시 파일의 SHA-256과 같은지 매주 확인 — 파일만으로는 이후 개정 여부를 알 수 없어 「교차검증」 유지',
+      'Each requirement quotes its law from an official text, and the weekly data sync fetches the version in force from law.go.kr and checks that every quoted fragment is still in that article (15 Korean articles and notices, all matching on 2026-11-29 — including the Food Labeling Act amended on 11-27). A match shows as “official”; a fragment that disappears after an amendment drops the item to the seed level with a conflict. Philippine and ASEAN texts (PDFs) are checked weekly against the SHA-256 of the file the quote was matched in — a file alone cannot show later amendments, so they stay cross-checks',
     ),
     steps: [
       b('「전문가 검증」은 법무법인·관세사가 특정 거래에 어떻게 적용되는지 검토한 뒤 overrides(requirement)에 기록', 'Expert-verified needs a law firm or broker to review how each rule applies to the shipment, recorded in overrides (requirement)'),
-      b('validUntil을 분기 단위로 두어 정기 재검수 — 법령 개정은 근거 링크 점검(주간)으로 감시', 'Set a quarterly validUntil for re-review; law changes are watched through the weekly link check'),
+      b('자동 대조 결과는 45일 동안만 유효 — 동기화가 멈추면 「교차검증」으로 되돌아감 (npm run data:sync 또는 --only=laws)', 'An automatic match counts for 45 days — if the sync stops, items fall back to cross-checks (npm run data:sync or --only=laws)'),
+      b('인용을 바꾸면 legal-bases.ts의 LAW_CHECKS 문구도 함께 — 테스트가 문구가 인용문 안에 그대로 있는지 확인', 'When a quote changes, update its LAW_CHECKS fragments in legal-bases.ts too — tests check every fragment is a verbatim span of the quote'),
     ],
     links: [
       { label: '국가법령정보센터', url: 'https://www.law.go.kr' },
@@ -134,16 +135,17 @@ export const ROADMAP: RoadmapItem[] = [
   },
   {
     id: 'partners',
-    status: 'manual',
+    status: 'live',
     categories: ['partners'],
-    title: b('거래처 실재·인허가 확인', 'Partner existence & licences'),
+    title: b('거래처 실재·인허가 — 공식 명단 자동 조회', 'Partner existence & licences — official registers looked up automatically'),
     now: b(
-      '회사 실재는 공식 공시·명단 페이지로 교차검증 — 필리핀 증권거래소 PSE EDGE 회사정보, 한국 DART 정기공시, 필리핀 정부 공고(30개사 중 18개사, 주간 링크 점검). 공식 페이지가 없는 곳은 회사 웹페이지 응답으로 교차검증. 인허가(LTO 등)는 필리핀 FDA 조회 포털이 자동 접속을 차단(403)해 자동 확인 불가 — 사람이 포털에서 조회해 입력',
-      'Company existence is cross-checked on official filing and register pages — PSE EDGE company information, Korean DART filings, Philippine government notices (18 of 30 companies, link-checked weekly); others by their own web page. Licences (LTO etc.) cannot be checked automatically: the PH FDA verification portal blocks automated clients (403) — look them up on the portal and enter them',
+      '주간 데이터 동기화가 공식 명단을 직접 조회 — 필리핀 FDA 조회 포털에서 영업허가(LTO)·제품등록(CPR)의 번호·유효기간·취소 여부(필리핀 거래처 19곳: 바나나칩 공급사 4곳 모두 LTO와 바나나칩 CPR 유효), 한국 거래처는 DART 기업개황에서 사업자등록번호·법인등록번호·대표자·등록 홈페이지(8개사). 이름이 등록된 이름과 같을 때만 인정하고(registers.ts), 브랜드·운영사가 다르면 근거를 함께 표시(예: Freshco = Beeggymen). 유효한 기록이 있으면 「공식 출처」, 만료·취소되거나 45일 넘게 조회되지 않으면 자동으로 이전 단계로',
+      'The weekly data sync reads the official registers itself — the Philippine FDA verification portal for licences to operate (LTO) and product registrations (CPR) with number, validity and cancellation (19 Philippine partners: all 4 banana-chip suppliers hold a valid LTO and banana-chip CPRs), and DART’s company overview for Korean partners (business and corporate registration numbers, CEO, registered homepage — 8 companies). A record counts only under the registered name listed in registers.ts, with the link shown when a brand or operator differs (e.g. Freshco = Beeggymen). A valid record shows as “official”; an expired or cancelled one, or a lookup older than 45 days, falls back automatically',
     ),
     steps: [
-      b('필리핀: FDA verification 포털에서 수입·유통 LTO 번호·유효기간 조회 → overrides(partner)에 basis "official"로 입력하면 「공식 명단 확인」', 'Philippines: look up the importer/distributor LTO number and validity on the FDA portal → enter it in overrides (partner) with basis "official"'),
-      b('한국: 수입식품정보마루 수입업소 조회(영업등록), 국세청 사업자 상태조회(data.go.kr API) — 회사 실재는 DART 공시로 이미 교차검증', 'Korea: imported-food business lookup (impfood), NTS business-status API (data.go.kr) — existence is already cross-checked on DART'),
+      b('새 필리핀 거래처: registers.ts PH_FDA에 등록 이름을 추가 → 다음 동기화부터 자동 조회 (npm run data:sync -- --only=registers)', 'New Philippine partner: add its registered name to PH_FDA in registers.ts → looked up from the next sync (npm run data:sync -- --only=registers)'),
+      b('필리핀: FDA 명단에 없는 곳(예: Landers)은 포털에서 조회한 LTO를 overrides(partner)에 basis "official"로 입력', 'Philippines: for companies not found in the FDA register (e.g. Landers), enter the LTO looked up on the portal in overrides (partner) with basis "official"'),
+      b('한국: 회사 실재·등록번호는 DART 기업개황으로 자동 확인 — 직접 수입하는 바이어는 수입식품정보마루에서 수입식품 영업등록을 추가로 조회', 'Korea: existence and registration numbers come from the DART company overview automatically — for a buyer that imports itself, also look up its imported-food business registration (impfood)'),
       b('거래처에 직접 요청: 「견적·확인 요청서」가 국가·품목에 맞는 자료(필리핀 FDA LTO·CPR/CPN, 한국 영업등록증 등)를 요청하는 메일을 생성', 'Ask the partner directly: the request builder drafts an email asking for the right documents for the country and product (PH FDA LTO and CPR/CPN, Korean business registration…)'),
     ],
     links: [
@@ -163,6 +165,7 @@ export const ROADMAP: RoadmapItem[] = [
       'Transit is checked against carriers’ published schedules — ONE JPH Busan→Manila 4 days and Manila→Busan 3, Maersk PH3 Incheon→Manila 10 and Manila→Incheon 9–11, Maersk IA5 Davao→Busan 9 (cross-check). Incheon–Manila has no direct service (Incheon Port Authority list), so the seed transit was corrected to the published schedules. The KCCI Southeast Asia index is collected weekly as a reference. Actual freight needs a forwarder’s quote',
     ),
     steps: [
+      b('머스크 노선(PH3·IA5)은 주간 동기화가 선사 서비스 페이지를 다시 읽어 기항 순서·구간 일수로 운송 기간을 재계산 — 바뀌면 충돌로 표시', 'Maersk lanes (PH3, IA5): the weekly sync re-reads the service pages and recomputes transit from the port calls and leg days — a change shows as a conflict'),
       b('포워더 견적을 overrides(logistics)에 validUntil과 함께 입력 → 만료일까지 「전문가 검증」, 만료 시 자동 복귀', 'Enter forwarder quotes in overrides (logistics) with validUntil → verified until they expire'),
       b('세부↔한국은 공개 스케줄을 찾지 못함(인천항만공사 목록에도 세부 기항 서비스 없음 — 환적) — 견적으로 운송 기간까지 확인', 'No published Cebu–Korea schedule was found (no Incheon service calls Cebu — transhipment) — confirm transit with the quote'),
       b('데이터 신뢰 센터의 「견적·확인 요청서」로 노선·화물·HS가 채워진 운임 견적 요청 메일(영문·국문)을 바로 생성', 'The Data Trust Center’s request builder drafts a freight RFQ (English or Korean) with lane, cargo and HS filled in'),
@@ -180,8 +183,8 @@ export const ROADMAP: RoadmapItem[] = [
     categories: ['pricing'],
     title: b('기준 단가·MOQ', 'Reference price & MOQ'),
     now: b(
-      '같은 품목의 공식 수출 단가와 비교(필리핀 통계청 PSA FOB — 건조 망고·바나나칩 품목군·버진코코넛오일, 주간 자동 갱신 / 그 밖은 UN Comtrade 통관 단가) — 교차검증. 실제 단가·MOQ는 견적이 필요',
-      'Compared with the official export unit value of the same line (PSA FOB for dried mango, the banana-chip line and virgin coconut oil; UN Comtrade unit values otherwise) — cross-check. Actual price and MOQ need a quotation',
+      '같은 품목의 공식 수출 단가와 비교(필리핀 통계청 PSA FOB — 건조 망고·바나나칩 품목군·버진코코넛오일, 주간 자동 갱신 / 그 밖은 UN Comtrade 통관 단가) — 교차검증. 비교 가능한 품목은 수입국 통관 단가(CIF)도 함께 보여 양쪽 공식 통계로 범위를 확인(바나나칩: 수출 FOB $2.41 · 수입 CIF $2.53). 공식 통계는 평균값이라 실제 단가·MOQ는 견적으로만 확정',
+      'Compared with the official export unit value of the same line (PSA FOB for dried mango, the banana-chip line and virgin coconut oil; UN Comtrade unit values otherwise) — cross-check. Where comparable, the importer’s customs unit value (CIF) is shown as well, so both sides’ official statistics bound the price (banana chips: export FOB $2.41, import CIF $2.53). Official statistics are averages — actual price and MOQ are fixed only by a quotation',
     ),
     steps: [
       b('바이어·공급사 견적서를 overrides(pricing)에 입력 → 「전문가 검증」', 'Enter buyer / supplier quotations in overrides (pricing) → verified'),
