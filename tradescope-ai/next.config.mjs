@@ -24,6 +24,13 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         ],
       },
+      // The home page is prerendered, so Next.js would send `s-maxage=31536000`. A CDN in front of the server
+      // (Hostinger's hcdn at trade.한국) could then keep serving old HTML after a deploy, whose script chunks are
+      // gone. Browsers and CDNs revalidate it instead (the server answers from the prerendered copy, with an ETag).
+      {
+        source: '/',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      },
       // admin page and API: never cached, never indexed, never framed
       ...['/admin', '/admin/:path*', '/api/admin/:path*'].map((source) => ({
         source,

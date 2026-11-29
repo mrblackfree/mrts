@@ -3,6 +3,8 @@
 > 모두의 AI 실험실 선정 과제 **AI-2026-000083**
 > 전 세계 무역을 질문 하나로 다루는 것을 목표로 하며, 초기 프로토타입은 **첫 번째 노선인 대한민국 ↔ 필리핀**에 집중합니다(다음 노선: 아세안·RCEP 국가 확장 예정).
 > 로그인 없이 루트 URL(`/`)에 접속하는 즉시 검색창과 대시보드가 나타나는 **Zero-Login MVP**입니다.
+>
+> **메인 사이트: [https://trade.한국](https://trade.xn--3e0b707e)** (Hostinger 웹 호스팅, 배포 = `bash scripts/deploy-hostinger-web.sh`, [5. C-0](#c-0-hostinger-웹-호스팅--trade한국-메인-사이트)). Vercel(`tradescope-ai-six.vercel.app`)은 미리보기용으로 남아 있습니다.
 
 질문 한 줄(예: *"필리핀 세부에서 생산한 바나나칩을 한국에 수입할 때 관세와 절차는?"*)로 실제 무역 순서를 따르는 **7단계 거래 진행 가이드**를 만들고, 직접 하기 어려운 서류는 **현지 전문가에게 맡기고**, 선적 후에는 **컨테이너·통관 추적**으로 인도까지 확인합니다.
 
@@ -366,7 +368,30 @@ docker load < tradescope-ai.tar.gz && docker run -d -p 3000:3000 --env-file .env
 ```
 `-v tradescope_data:/app/.data`(이름 있는 볼륨)를 빼면 `/admin`에서 저장한 값이 컨테이너를 교체할 때 사라집니다 — 이미지가 선언한 익명 볼륨은 새 컨테이너에 다시 연결되지 않습니다.
 
+### C-0. Hostinger 웹 호스팅 — trade.한국 (메인 사이트)
+
+`trade.한국`(ASCII: `trade.xn--3e0b707e`)은 Hostinger 웹 호스팅 계정의 웹사이트입니다. LiteSpeed가 Next.js standalone 서버를 Node 프로세스 하나로 실행합니다(lsnode, `public_html/.htaccess`의 `Passenger*` 줄). HTTPS 인증서와 http→https 전환은 Hostinger 앞단(hcdn)이 처리합니다. VPS·Docker가 필요 없습니다.
+
+```bash
+bash scripts/deploy-hostinger-web.sh              # 빌드 → SSH로 업로드 → 릴리스 교체 → /api/health 확인
+SKIP_BUILD=1 bash scripts/deploy-hostinger-web.sh # 이미 만든 .next/standalone 그대로 올리기
+ROLLBACK=1 bash scripts/deploy-hostinger-web.sh   # 직전 릴리스로 되돌리기
+```
+
+- **필요한 것:** 이 저장소, Node 22, Hostinger SSH 키(`~/.ssh/hostinger`, 포트 65002; `TRADESCOPE_SSH_*`로 바꿀 수 있음). 빌드는 실행한 컴퓨터에서 하고, `NEXT_PUBLIC_SITE_URL=https://trade.xn--3e0b707e`를 넣습니다.
+- **서버 폴더 `~/domains/trade.xn--3e0b707e`:**
+  - `tradescope/` — 실행 중인 릴리스(`server.js`, lsnode 진입점 `app.js` = `deploy/hostinger-web/app.js`, `DEPLOYED`에 커밋·시각). `stderr.log`에 서버 로그가 남습니다.
+  - `tradescope.prev/` — 직전 릴리스(`ROLLBACK=1`이 둘을 맞바꿈).
+  - `tradescope.env` — 설정(`KEY=VALUE`, 권한 600, git에 없음). 첫 배포 때 `ADMIN_PASSWORD`·`ADMIN_SECRET`을 무작위로 만들어 넣고, `TRADESCOPE_DATA_DIR`·`TRUST_PROXY=1`도 씁니다. 바꾼 뒤에는 다시 배포하거나 lsnode 프로세스를 끄면 다음 요청 때 새 값으로 시작합니다. AI 키 등은 `/admin`에서 넣어도 됩니다.
+  - `tradescope-data/` — `TRADESCOPE_DATA_DIR`(권한 700): 관리자 설정(암호화)·전문가 요청·검증값 입력·측정 지표·세션. 배포가 건드리지 않습니다.
+  - `public_html/.htaccess` — `deploy/hostinger-web/htaccess`에서 만듭니다(Node 22: `/opt/alt/alt-nodejs22`). 바뀔 때마다 이전 파일을 `private-backups/`에 남깁니다.
+- **재시작:** 실행 중인 lsnode 프로세스를 끄면 LiteSpeed가 다음 요청 때 새 릴리스를 띄웁니다(첫 응답 1~2초).
+- **캐시:** 홈(`/`)은 `Cache-Control: public, max-age=0, must-revalidate`로 내보내 앞단 CDN이 옛 HTML을 붙잡지 않게 하고, 배포 때 직전 릴리스의 해시 청크(`.next/static`)를 새 릴리스에 남겨 둡니다.
+- **sharp:** 빌드한 컴퓨터용 sharp 바이너리는 업로드에서 뺍니다(서버는 linux-x64이고, 앱은 `next/image`를 쓰지 않음).
+
 ### C-1. Hostinger VPS — trade.한국 (API로 DNS·배포 자동화)
+
+> 현재 `trade.한국`은 위 C-0(웹 호스팅)으로 운영합니다. 이 VPS 키트는 Docker VPS로 옮길 때의 대안이며, `--dns`는 도메인을 VPS로 다시 연결하므로 옮길 때만 쓰세요.
 
 `trade.한국`(ASCII: `trade.xn--3e0b707e`)은 Hostinger DNS에 있습니다. Hostinger API로 도메인을 VPS에 연결하고, Docker Manager에 앱을 배포합니다. 서버에 접속하거나 파일을 올릴 필요가 없습니다.
 

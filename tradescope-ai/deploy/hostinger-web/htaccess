@@ -1,0 +1,10 @@
+# TradeScope AI at https://trade.한국 (trade.xn--3e0b707e): LiteSpeed starts and keeps one Node process of
+# ~/domains/trade.xn--3e0b707e/tradescope/app.js (lsnode) and forwards every request to it.
+# Installed as public_html/.htaccess by mrts/tradescope-ai/scripts/deploy-hostinger-web.sh
+# (template: tradescope-ai/deploy/hostinger-web/htaccess). Settings: ../tradescope.env (not in git).
+# HTTPS redirect and TLS are handled by Hostinger's edge (hcdn).
+PassengerAppRoot "__HOME__/domains/trade.xn--3e0b707e/tradescope"
+PassengerBaseURI "/"
+PassengerNodejs "/opt/alt/alt-nodejs22/root/usr/bin/node"
+PassengerAppType node
+PassengerStartupFile app.js
