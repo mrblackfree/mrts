@@ -6,7 +6,7 @@
   ],
   "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/ai-relay/).*)",
       "has": [
         { "type": "host", "value": "tradescope-ai-six.vercel.app" }
       ],
@@ -14,7 +14,7 @@
       "permanent": true
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/ai-relay/).*)",
       "has": [
         { "type": "host", "value": "tradescope-ai-sssmario-4950s-projects.vercel.app" }
       ],
@@ -22,7 +22,7 @@
       "permanent": true
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/ai-relay/).*)",
       "has": [
         { "type": "host", "value": "tradescope-ai-git-main-sssmario-4950s-projects.vercel.app" }
       ],

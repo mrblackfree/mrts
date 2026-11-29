@@ -60,7 +60,10 @@ export const SETTINGS: SettingDef[] = [
     type: 'text',
     scope: 'runtime',
     label: b('모델', 'Model'),
-    help: b('공급자가 안내한 모델 ID', 'Model id from your provider'),
+    help: b(
+      '공급자가 안내한 모델 ID. 쉼표로 여러 개를 적으면 동시에 요청해 먼저 검증을 통과한 답을 씀 (예: claude-opus-5-5,gpt-6.1-sol)',
+      'Model id from your provider. Several, comma-separated, are asked at once and the first answer that passes the checks is used (e.g. claude-opus-5-5,gpt-6.1-sol)',
+    ),
     default: 'gpt-4o-mini',
     placeholder: 'gpt-4o-mini',
   },

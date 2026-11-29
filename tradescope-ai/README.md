@@ -115,8 +115,8 @@ cp .env.example .env.local
 |------|--------|------|
 | `AI_API_KEY` | (없음) | 없으면 **내장 한-필 시뮬레이션 엔진**으로 100% 동작 |
 | `AI_BASE_URL` | `https://api.openai.com/v1` | 모두의 AI 실험실 공유 엔드포인트, OpenAI, Anthropic(`https://api.anthropic.com/v1`), Ollama/vLLM 등 |
-| `AI_MODEL` | `gpt-4o-mini` | 사용할 모델명 |
-| `AI_TIMEOUT_MS` | `15000` | 이 시간 내 응답이 없으면 시뮬레이션 결과로 즉시 폴백 |
+| `AI_MODEL` | `gpt-4o-mini` | 사용할 모델명. 쉼표로 여러 개(`claude-opus-5-5,gpt-6.1-sol`)를 적으면 **동시에** 요청해 먼저 검증(숫자 근거·형식)을 통과한 답을 쓰고 나머지 요청은 취소 |
+| `AI_TIMEOUT_MS` | `15000` | 이 시간 내 응답이 없으면 시뮬레이션 결과로 즉시 폴백 (브라우저는 45초까지 기다림) |
 | `AI_TEMPERATURE` / `AI_MAX_TOKENS` / `AI_JSON_MODE` | (미설정) | 공급자 호환성을 위해 기본은 전송하지 않음 |
 | `AI_DISABLED` | `false` | `true`면 키가 있어도 시뮬레이션 엔진 강제 |
 
@@ -391,6 +391,7 @@ ROLLBACK=1 bash scripts/deploy-hostinger-web.sh   # 직전 릴리스로 되돌�
 - **재시작:** 실행 중인 lsnode 프로세스를 끄면 LiteSpeed가 다음 요청 때 새 릴리스를 띄웁니다(첫 응답 1~2초).
 - **캐시:** 홈(`/`)은 `Cache-Control: public, max-age=0, must-revalidate`로 내보내 앞단 CDN이 옛 HTML을 붙잡지 않게 하고, 배포 때 직전 릴리스의 해시 청크(`.next/static`)를 새 릴리스에 남겨 둡니다.
 - **sharp:** 빌드한 컴퓨터용 sharp 바이너리는 업로드에서 뺍니다(서버는 linux-x64이고, 앱은 `next/image`를 쓰지 않음).
+- **AI — 서울 중계:** 모두의 AI 실험실 게이트웨이(`gateway.aitestbed.kr`)는 한국 IP만 받고 이 서버는 싱가포르에 있으므로, 같은 앱의 Vercel 배포(서울 icn1)에 있는 중계 `/api/ai-relay/v1/chat/completions`를 거칩니다. Vercel 환경변수 `AI_RELAY_SECRET`(32자 이상)·`AI_RELAY_UPSTREAM_URL`·`AI_RELAY_UPSTREAM_KEY`(게이트웨이 키)·`AI_RELAY_MODELS`가 있어야 켜지고, 허용 모델·크기 제한·비밀값 확인을 합니다. 서버 `tradescope.env`는 `AI_BASE_URL=https://tradescope-ai-six.vercel.app/api/ai-relay/v1`, `AI_API_KEY=<AI_RELAY_SECRET>`. Vercel 리디렉트는 `/api/ai-relay/`만 빼고 trade.한국으로 보냅니다. 같은 주소에 비밀값을 넣어 GET하면 게이트웨이 연결 여부를 알려 줍니다.
 - **주간 자동 갱신:** 현행 법령·공식 명단·선사 스케줄 자동 확인은 45일 동안만 유효하고 스냅숏은 빌드에 들어가므로, `bash scripts/weekly-sync-deploy.sh`가 매주 `git pull --ff-only` → 전체 공식 데이터 동기화 → `snapshot.json`만 커밋·push → 배포를 차례로 합니다. 작업 중인 변경이 있거나 main이 아니면 손대지 않고 멈춥니다. 로그는 `~/.tradescope/weekly-sync.log`(각 실행이 `end ok` 또는 `end FAILED: 단계`로 끝남). 배포 PC에는 Windows 작업 스케줄러 「TradeScope weekly sync」(매주 월 06:00, 꺼져 있던 경우 켜진 뒤 실행)로 등록되어 있습니다.
 
 ### C-1. Hostinger VPS — trade.한국 (API로 DNS·배포 자동화)

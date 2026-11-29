@@ -106,7 +106,8 @@ function WorkspaceInner() {
         next = analyzeLocal(text, dir).report;
       } else try {
         const ctrl = new AbortController();
-        const timeout = setTimeout(() => ctrl.abort(), 25_000);
+        // the server asks the AI models with a 40 s limit (AI_TIMEOUT_MS) and answers with the simulation otherwise
+        const timeout = setTimeout(() => ctrl.abort(), 45_000);
         const res = await fetch('/api/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
