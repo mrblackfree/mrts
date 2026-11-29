@@ -17,7 +17,7 @@
 #   tradescope-data/     TRADESCOPE_DATA_DIR (700): admin settings (encrypted), expert requests, verification
 #                        entries, metrics, admin sessions. Releases never touch it.
 #   public_html/.htaccess  the Passenger lines; Hostinger's placeholder default.php is moved to private-backups/
-# Restart = stop the running lsnode process; LiteSpeed starts the new release on the next request.
+# Restart = stop the running Node process; LiteSpeed starts the new release on the next request.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -46,8 +46,11 @@ set -euo pipefail
 cd ~/domains/trade.xn--3e0b707e
 [ -d tradescope.prev ] || { echo "no tradescope.prev to roll back to" >&2; exit 1; }
 mv tradescope tradescope.swap && mv tradescope.prev tradescope && mv tradescope.swap tradescope.prev
-for pid in $(ps -u "$(id -u)" -o pid=,args= | awk '$2 ~ /^lsnode:.*\/trade\.xn--3e0b707e\/tradescope/ {print $1}'); do
-  kill "$pid" && echo "stopped $pid"
+# Next.js renames its process "next-server (v…)", so find it by its working folder (a release folder).
+for pid in $(ps -u "$(id -u)" -o pid=); do
+  case "$(readlink "/proc/$pid/cwd" 2>/dev/null)" in
+    */domains/trade.xn--3e0b707e/tradescope|*/domains/trade.xn--3e0b707e/tradescope.*) kill "$pid" && echo "stopped $pid" ;;
+  esac
 done
 cat tradescope/DEPLOYED 2>/dev/null || true
 REMOTE
@@ -85,7 +88,7 @@ set -euo pipefail
 cd ~/domains/trade.xn--3e0b707e
 STAMP="$(date +%Y%m%d-%H%M%S)"
 rm -rf tradescope.new && mkdir tradescope.new
-tar -xzf tradescope-upload.tgz -C tradescope.new && rm -f tradescope-upload.tgz
+tar -xzmf tradescope-upload.tgz -C tradescope.new && rm -f tradescope-upload.tgz
 mkdir -p tradescope-data && chmod 700 tradescope-data
 
 if [ ! -f tradescope.env ]; then
@@ -125,8 +128,11 @@ fi
 rm -rf tradescope.prev
 [ -d tradescope ] && mv tradescope tradescope.prev
 mv tradescope.new tradescope
-for pid in $(ps -u "$(id -u)" -o pid=,args= | awk '$2 ~ /^lsnode:.*\/trade\.xn--3e0b707e\/tradescope/ {print $1}'); do
-  kill "$pid" && echo "stopped $pid"
+# Next.js renames its process "next-server (v…)", so find it by its working folder (a release folder).
+for pid in $(ps -u "$(id -u)" -o pid=); do
+  case "$(readlink "/proc/$pid/cwd" 2>/dev/null)" in
+    */domains/trade.xn--3e0b707e/tradescope|*/domains/trade.xn--3e0b707e/tradescope.*) kill "$pid" && echo "stopped $pid" ;;
+  esac
 done
 cat tradescope/DEPLOYED
 REMOTE
