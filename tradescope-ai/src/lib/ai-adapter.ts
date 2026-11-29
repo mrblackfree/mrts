@@ -7,7 +7,34 @@
  * to the simulation engine instead of surfacing an error to the user.
  */
 
+import http from 'node:http';
 import { getSetting } from '@/lib/settings';
+
+/**
+ * POST a JSON body. With `socketPath` (AI_SOCKET_PATH: a relay reached through a Unix socket, e.g. the home relay's
+ * reverse SSH tunnel — deploy/home-relay) the request goes over that socket to the URL's path; otherwise fetch().
+ * A missing socket (the relay PC is off) fails at once, so the caller falls back without waiting.
+ */
+async function postJson(url: string, body: string, headers: Record<string, string>, signal: AbortSignal, socketPath?: string): Promise<{ status: number; text: string }> {
+  if (!socketPath) {
+    const res = await fetch(url, { method: 'POST', headers, body, signal, cache: 'no-store' });
+    return { status: res.status, text: await res.text() };
+  }
+  const u = new URL(url);
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      { socketPath, path: `${u.pathname}${u.search}`, method: 'POST', headers: { ...headers, host: u.host, 'content-length': String(Buffer.byteLength(body)) }, signal },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (c: Buffer) => chunks.push(c));
+        res.on('end', () => resolve({ status: res.statusCode ?? 0, text: Buffer.concat(chunks).toString('utf8') }));
+        res.on('error', reject);
+      },
+    );
+    req.on('error', reject);
+    req.end(body);
+  });
+}
 
 export interface AiConfig {
   enabled: boolean;
@@ -17,6 +44,8 @@ export interface AiConfig {
   model: string;
   /** AI_MODEL may list several, comma-separated: they are asked at the same time (see raceModels) */
   models: string[];
+  /** AI_SOCKET_PATH (environment only): send requests over this Unix socket (a relay) instead of the internet */
+  socketPath?: string;
   timeoutMs: number;
   temperature?: number;
   maxTokens?: number;
@@ -58,6 +87,7 @@ export function getAiConfig(): AiConfig {
     baseUrl,
     model: models[0],
     models,
+    socketPath: process.env.AI_SOCKET_PATH?.trim() || undefined,
     // non-positive values would make every call time out immediately
     timeoutMs: timeout !== undefined && timeout > 0 ? timeout : 15_000,
     temperature: numberEnv(getSetting('AI_TEMPERATURE')),
@@ -75,7 +105,7 @@ export function publicAiStatus() {
   } catch {
     host = 'invalid-url';
   }
-  return { enabled: cfg.enabled, model: cfg.enabled ? cfg.models.join(', ') : null, provider: cfg.enabled ? host : null };
+  return { enabled: cfg.enabled, model: cfg.enabled ? cfg.models.join(', ') : null, provider: cfg.enabled ? (cfg.socketPath ? `${host} (relay socket)` : host) : null };
 }
 
 /**
@@ -99,18 +129,15 @@ export async function chatCompletion(messages: ChatMessage[], overrides: { timeo
     if (cfg.maxTokens !== undefined) body.max_tokens = cfg.maxTokens;
     if (cfg.jsonMode) body.response_format = { type: 'json_object' };
 
-    const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-      cache: 'no-store',
-    });
-    if (!res.ok) {
-      await res.body?.cancel().catch(() => undefined);
-      return { ok: false, reason: `http-${res.status}`, latencyMs: Date.now() - started };
-    }
-    const json = (await res.json()) as { model?: string; choices?: Array<{ message?: { content?: unknown } }> };
+    const res = await postJson(
+      `${cfg.baseUrl}/chat/completions`,
+      JSON.stringify(body),
+      { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` },
+      controller.signal,
+      cfg.socketPath,
+    );
+    if (res.status < 200 || res.status >= 300) return { ok: false, reason: `http-${res.status}`, latencyMs: Date.now() - started };
+    const json = JSON.parse(res.text) as { model?: string; choices?: Array<{ message?: { content?: unknown } }> };
     const raw = json.choices?.[0]?.message?.content;
     const content = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw.map((p) => (typeof p === 'object' && p && 'text' in p ? String((p as { text: unknown }).text) : '')).join('') : '';
     if (!content.trim()) return { ok: false, reason: 'empty-response', latencyMs: Date.now() - started };
