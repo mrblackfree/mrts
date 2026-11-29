@@ -64,12 +64,14 @@
     },
     "registers": {
       "status": "partial",
-      "fetchedAt": "2026-11-29T21:05:50.385Z",
+      "fetchedAt": "2026-11-29T22:19:14.501Z",
       "counts": {
         "fda": 19,
         "fdaSpecs": 19,
         "dart": 8,
-        "dartFilings": 8
+        "dartFilings": 8,
+        "pse": 7,
+        "pseUrls": 7
       },
       "errors": [
         "fda freshco-cebu: HTTP 500 — kept previous",
@@ -1521,7 +1523,7 @@
       "checkedAt": "2026-11-29T21:06:08.196Z"
     }
   },
-  "generatedAt": "2026-11-29T21:06:08.236Z",
+  "generatedAt": "2026-11-29T22:19:15.361Z",
   "witsPref": {
     "seasoned-laver": {
       "reporter": 608,
@@ -2617,12 +2619,58 @@
         "cprTotal": 0
       },
       "watsons-ph": {
-        "query": "Watsons Personal Care",
-        "checkedAt": "2026-11-29T15:30:12.363Z",
+        "query": "Watsons",
+        "checkedAt": "2026-11-29T13:32:51.253Z",
         "lto": [],
         "ltoTotal": 0,
-        "cpr": [],
-        "cprTotal": 0
+        "cpr": [
+          {
+            "id": "NN-1000016800916",
+            "kind": "cosmetics",
+            "product": "Serum Body Wash",
+            "brand": "Glamworks",
+            "company": "Watsons Personal Care Stores (Philippines) Inc.",
+            "validUntil": "2029-11-20",
+            "cancelled": false
+          },
+          {
+            "id": "NN-1000016800873",
+            "kind": "cosmetics",
+            "product": "Serum Body Wash",
+            "brand": "Glamworks",
+            "company": "Watsons Personal Care Stores (Philippines) Inc.",
+            "validUntil": "2029-11-20",
+            "cancelled": false
+          },
+          {
+            "id": "NN-1000016800932",
+            "kind": "cosmetics",
+            "product": "Serum Body Wash",
+            "brand": "Glamworks",
+            "company": "Watsons Personal Care Stores (Philippines) Inc.",
+            "validUntil": "2029-11-19",
+            "cancelled": false
+          },
+          {
+            "id": "NN-1000016800899",
+            "kind": "cosmetics",
+            "product": "Serum Body Wash",
+            "brand": "Glamworks",
+            "company": "Watsons Personal Care Stores (Philippines) Inc.",
+            "validUntil": "2029-10-30",
+            "cancelled": false
+          },
+          {
+            "id": "NN-1000016931986",
+            "kind": "cosmetics",
+            "product": "Hair Fragrance Spray",
+            "brand": "Glamworks",
+            "company": "Watsons Personal Care Stores (Philippines) Inc.",
+            "validUntil": "2029-10-28",
+            "cancelled": false
+          }
+        ],
+        "cprTotal": 686
       },
       "robinsons-retail": {
         "query": "Robinson's Supermarket",
@@ -2777,7 +2825,7 @@
     },
     "dart": {
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000224": {
-        "checkedAt": "2026-11-29T21:05:46.201Z",
+        "checkedAt": "2026-11-29T22:18:51.137Z",
         "corpCode": "01153956",
         "filing": "컬리/분기보고서/2026.11.10",
         "name": "주식회사 컬리",
@@ -2793,7 +2841,7 @@
         "founded": "2014-12-31"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000072": {
-        "checkedAt": "2026-11-29T21:05:46.806Z",
+        "checkedAt": "2026-11-29T22:18:51.755Z",
         "corpCode": "00259572",
         "filing": "코스트코코리아/감사보고서/2026.11.17",
         "name": "(주)코스트코 코리아",
@@ -2809,7 +2857,7 @@
         "founded": "1998-05-26"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001087": {
-        "checkedAt": "2026-11-29T21:05:47.400Z",
+        "checkedAt": "2026-11-29T22:18:52.381Z",
         "corpCode": "00872984",
         "filing": "이마트/분기보고서/2026.11.16",
         "name": "(주)이마트",
@@ -2825,7 +2873,7 @@
         "founded": "2011-05-03"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000895": {
-        "checkedAt": "2026-11-29T21:05:47.976Z",
+        "checkedAt": "2026-11-29T22:18:53.002Z",
         "corpCode": "00127954",
         "filing": "CJ프레시웨이/분기보고서/2026.11.16",
         "name": "씨제이프레시웨이(주)",
@@ -2841,7 +2889,7 @@
         "founded": "1988-10-27"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001508": {
-        "checkedAt": "2026-11-29T21:05:48.587Z",
+        "checkedAt": "2026-11-29T22:18:53.629Z",
         "corpCode": "00939331",
         "filing": "한국콜마/분기보고서/2026.11.16",
         "name": "한국콜마(주)",
@@ -2857,7 +2905,7 @@
         "founded": "2012-10-02"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260409003126": {
-        "checkedAt": "2026-11-29T21:05:49.144Z",
+        "checkedAt": "2026-11-29T22:18:54.277Z",
         "corpCode": "01149847",
         "filing": "성경식품/감사보고서/2026.04.09",
         "name": "주식회사성경식품",
@@ -2873,7 +2921,7 @@
         "founded": "2015-01-01"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001208": {
-        "checkedAt": "2026-11-29T21:05:49.796Z",
+        "checkedAt": "2026-11-29T22:18:54.928Z",
         "corpCode": "01009789",
         "filing": "코스맥스/분기보고서/2026.11.13",
         "name": "코스맥스(주)",
@@ -2889,7 +2937,7 @@
         "founded": "2014-03-03"
       },
       "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002161": {
-        "checkedAt": "2026-11-29T21:05:50.384Z",
+        "checkedAt": "2026-11-29T22:18:55.546Z",
         "corpCode": "00759513",
         "filing": "LX하우시스/분기보고서/2026.11.16",
         "name": "(주)엘엑스하우시스",
@@ -2903,6 +2951,70 @@
         "homepage": "www.lxhausys.com",
         "industry": "건축용 플라스틱제품 제조업",
         "founded": "2009-04-02"
+      }
+    },
+    "pse": {
+      "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=599": {
+        "checkedAt": "2026-11-29T22:18:57.246Z",
+        "name": "SM Investments Corporation",
+        "sector": "Holding Firms",
+        "subsector": "Holding Firms",
+        "incorporated": "1960-05-15",
+        "address": "10th Flr, OneE-com Center, Harbor Drive, Mall of Asia Complex, CBP-1, Pasay City",
+        "website": "http://www.sminvestments.com"
+      },
+      "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=659": {
+        "checkedAt": "2026-11-29T22:19:01.003Z",
+        "name": "Metro Retail Stores Group, Inc.",
+        "sector": "Services",
+        "subsector": "Retail",
+        "incorporated": "2003-08-28",
+        "address": "Vicsal Building, corner of C.D. Seno and W.O. Seno Streets Guizo, North Reclamation Area, Mandaue City",
+        "website": "https://www.metroretail.com.ph"
+      },
+      "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=629": {
+        "checkedAt": "2026-11-29T22:19:03.292Z",
+        "name": "Puregold Price Club, Inc.",
+        "sector": "Services",
+        "subsector": "Retail",
+        "address": "No. 900 Romualdez Street, Paco, Manila",
+        "website": "http://www.puregold.com.ph"
+      },
+      "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=646": {
+        "checkedAt": "2026-11-29T22:19:06.729Z",
+        "name": "Robinsons Retail Holdings, Inc.",
+        "sector": "Services",
+        "subsector": "Retail",
+        "incorporated": "2002-02-04",
+        "address": "110 E. Rodriguez Jr. Avenue, Bagumbayan, Quezon City",
+        "website": "http://www.robinsonsretailholdings.com.ph"
+      },
+      "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=665": {
+        "checkedAt": "2026-11-29T22:19:08.487Z",
+        "name": "Wilcon Depot, Inc.",
+        "sector": "Services",
+        "subsector": "Retail",
+        "incorporated": "2015-12-17",
+        "address": "No. 90 E. Rodriguez Jr. Avenue, Ugong Norte, Quezon City",
+        "website": "http://www.wilcon.com.ph"
+      },
+      "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=112": {
+        "checkedAt": "2026-11-29T22:19:11.616Z",
+        "name": "SM Prime Holdings, Inc.",
+        "sector": "Property",
+        "subsector": "Property",
+        "incorporated": "1994-01-06",
+        "address": "7/F MOA Square, Seashell Lane cor. Coral Way, Mall of Asia Complex, Brgy. 76 Zone 10, CBP 1-A, 1300 Pasay City, Metro Manila, Philippines",
+        "website": "http://www.smprime.com"
+      },
+      "https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=180": {
+        "checkedAt": "2026-11-29T22:19:14.501Z",
+        "name": "Ayala Land, Inc.",
+        "sector": "Property",
+        "subsector": "Property",
+        "incorporated": "1988-06-30",
+        "address": "32nd to 35th Floors, Tower One and Exchange Plaza, Ayala Triangle, Ayala Avenue, Makati City",
+        "website": "http://www.ayalaland.com.ph"
       }
     }
   },

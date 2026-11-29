@@ -21,7 +21,7 @@ export type HubTarget = 'data' | 'ai' | 'tracking' | 'service' | 'pricing' | 'pa
 const T = {
   ko: {
     title: '데이터 신뢰도 100%까지',
-    lead: '각 연결과 검증이 데이터 신뢰도를 얼마나 올리는지 미리 계산했습니다. 공식 데이터 API는 이미 반영되어 있고, 남은 점수는 국가별 계약 관세법인·법무법인과 포워더의 검증으로 채웁니다.',
+    lead: '각 연결과 검증이 데이터 신뢰도를 얼마나 올리는지 미리 계산했습니다. 공식 데이터·법령·명단은 매주 자동으로 확인되고, 남은 점수는 계약 없이 받을 수 있는 견적(선사 온라인 견적·공급사 견적서)과 기관의 서면 회신으로 채웁니다.',
     now: '현재',
     full: '모두 적용 시 (예상)',
     steps: '올리는 순서',
@@ -29,8 +29,8 @@ const T = {
     after: '누적',
     done: '반영 완료',
     notScored: '점수 항목 아님',
-    kind: { api: 'API', check: '자동 점검', expert: '파트너 검증' } as Record<LeverKind, string>,
-    status: { ok: '연결됨', partial: '일부 반영', error: '오류', off: '미연결', key: '키 등록됨', nokey: '키 없음', keyOptional: '키 선택 사항', partner: '계약 파트너 필요' },
+    kind: { api: 'API', check: '자동 점검', expert: '견적·공식 확인' } as Record<LeverKind, string>,
+    status: { ok: '연결됨', partial: '일부 반영', error: '오류', off: '미연결', key: '키 등록됨', nokey: '키 없음', keyOptional: '키 선택 사항', partner: '계약 없이 가능 · 입력 필요' },
     setKey: '키 입력',
     openPartners: '파트너 관리',
     enterVerified: '검증값 입력',
@@ -40,7 +40,7 @@ const T = {
     products: '품목별 예상',
     missing: '부족한 항목',
     footnote:
-      '예상 점수는 해당 항목이 공식 자료나 계약 파트너의 검증으로 확인됐다고 가정한 값입니다. 사이트에 표시되는 점수는 실제 반영된 값이며, 동기화(npm run data:sync · 주간 GitHub Actions)나 검증값 반영 후에 오릅니다.',
+      '예상 점수는 해당 항목이 공식 자료·견적·기관 회신으로 확인됐다고 가정한 값입니다. 사이트에 표시되는 점수는 실제 반영된 값이며, 동기화(npm run data:sync · 주간 GitHub Actions)나 검증값 반영 후에 오릅니다.',
     conns: {
       ai: ['AI 엔진 (LLM)', 'AI 브리핑·메일 다듬기', 'ai'],
       tracking: ['컨테이너·통관 추적', '선사 API · ShipsGo · UNI-PASS 실시간 조회', 'tracking'],
@@ -50,7 +50,7 @@ const T = {
   },
   en: {
     title: 'Towards 100% data trust',
-    lead: 'How much each connection and each verification would raise the data trust score. The official-data APIs are already reflected; the rest comes from verification by contracted customs and law firms and forwarders in each country.',
+    lead: 'How much each connection and each verification would raise the data trust score. Official data, laws and registers are checked automatically every week; the rest comes from quotes you can get without a contract (carriers’ online quotes, suppliers’ quotations) and agencies’ written replies.',
     now: 'Now',
     full: 'With everything (projected)',
     steps: 'Order of impact',
@@ -58,8 +58,8 @@ const T = {
     after: 'Cumulative',
     done: 'Already reflected',
     notScored: 'Not a scored item',
-    kind: { api: 'API', check: 'Automated check', expert: 'Partner verification' } as Record<LeverKind, string>,
-    status: { ok: 'Connected', partial: 'Partly reflected', error: 'Error', off: 'Not connected', key: 'Key saved', nokey: 'No key', keyOptional: 'Key optional', partner: 'Needs a contracted partner' },
+    kind: { api: 'API', check: 'Automated check', expert: 'Quote · official reply' } as Record<LeverKind, string>,
+    status: { ok: 'Connected', partial: 'Partly reflected', error: 'Error', off: 'Not connected', key: 'Key saved', nokey: 'No key', keyOptional: 'Key optional', partner: 'No contract needed · enter it' },
     setKey: 'Enter key',
     openPartners: 'Partners',
     enterVerified: 'Enter verified value',
@@ -69,7 +69,7 @@ const T = {
     products: 'By product',
     missing: 'Weakest areas',
     footnote:
-      'Projections assume the items are confirmed by official sources or contracted partners. The score shown on the site is the real one and rises after a sync (npm run data:sync · weekly GitHub Actions) or once verified values are applied.',
+      'Projections assume the items are confirmed by official sources, quotes or agency replies. The score shown on the site is the real one and rises after a sync (npm run data:sync · weekly GitHub Actions) or once verified values are applied.',
     conns: {
       ai: ['AI engine (LLM)', 'AI briefing and email polishing', 'ai'],
       tracking: ['Container & customs tracking', 'Carrier APIs · ShipsGo · UNI-PASS live lookups', 'tracking'],

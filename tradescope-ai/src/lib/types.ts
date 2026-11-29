@@ -74,7 +74,8 @@ export interface Requirement {
   leadDays?: number;
   /** attached by the official-data layer */
   linkCheck?: LinkCheck;
-  reviewed?: { source: string; reference: string; verifiedBy: string; verifiedAt: string };
+  /** basis 'official': an agency's written reply (or an official notice read directly), not a lawyer's opinion */
+  reviewed?: { source: string; reference: string; verifiedBy: string; verifiedAt: string; basis?: 'official' | 'expert' };
   /** attached by the official-data layer: the law the requirement rests on, read in an official text */
   legalBasis?: LegalBasis;
 }

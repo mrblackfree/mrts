@@ -8,8 +8,12 @@ import { todayIso } from '@/lib/format';
 import type { TradeProduct } from '@/lib/types';
 import type { OverrideEntry } from './index';
 
-/** Target types that may carry basis: 'official' (read from an official source rather than an expert's opinion). */
-export const BASIS_TYPES = ['tariff', 'hs', 'partner'];
+/**
+ * Target types that may carry basis: 'official' — read from an official source (a schedule, a ruling, a register) or,
+ * for a requirement, an agency's written reply on how the rule applies (PH FDA answer, BOC advance ruling, MFDS reply)
+ * — rather than an expert's opinion.
+ */
+export const BASIS_TYPES = ['tariff', 'hs', 'partner', 'requirement'];
 
 const SCHEMES = ['MFN', 'AKFTA', 'RCEP', 'KRPH'];
 const PLACEHOLDER = /(O{3}|_{3,}|0000호|\bTEST\b)/;
@@ -122,8 +126,8 @@ export function validateEntry(input: unknown, products: TradeProduct[], today: s
   // 'official' = read from an official published schedule or register, not an expert opinion (shown as "official")
   if (x.basis !== undefined && x.basis !== 'official') errors.push("basis: 'official' or leave it out");
   // a published schedule, an official classification ruling or an official register can be read without an expert;
-  // requirement reviews, freight and price quotes stay expert / partner confirmations
-  else if (x.basis !== undefined && !BASIS_TYPES.includes(String(t.type))) errors.push('basis: only for tariff, hs and partner entries');
+  // freight and price quotes stay partner confirmations (a quote is an offer, not an official record)
+  else if (x.basis !== undefined && !BASIS_TYPES.includes(String(t.type))) errors.push('basis: only for tariff, hs, partner and requirement entries');
   if (errors.length || !target) return { ok: false, errors };
   return {
     ok: true,

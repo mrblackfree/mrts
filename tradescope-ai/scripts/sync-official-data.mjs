@@ -30,7 +30,7 @@ import { CARRY_OVER_DAYS, mergeLinkResult } from './link-state.mjs';
 import { KCCI_URL, parseKcci } from './kcci.mjs';
 import { countryQuery, PSA_BASE, PSA_LINES, sumByPrefix, tableForYear, unitValue } from './psa.mjs';
 import { checkLawSpec } from './laws.mjs';
-import { checkDart, checkFda } from './registers.mjs';
+import { checkDart, checkFda, checkPse } from './registers.mjs';
 import { checkSchedule, getLargeHeaders } from './schedules.mjs';
 import { createJiti } from 'jiti';
 
@@ -572,7 +572,7 @@ async function validateOverrides(snapshot) {
     if (e.validFrom !== undefined && !isDate(e.validFrom)) errors.push(`${at} validFrom must be YYYY-MM-DD`);
     else if (e.validFrom && e.validUntil && e.validUntil < e.validFrom) errors.push(`${at} validUntil is before validFrom`);
     if (e.basis !== undefined && e.basis !== 'official') errors.push(`${at} basis must be 'official' or left out`);
-    else if (e.basis !== undefined && !['tariff', 'hs', 'partner'].includes(e.target?.type)) errors.push(`${at} basis is only for tariff, hs and partner entries`);
+    else if (e.basis !== undefined && !['tariff', 'hs', 'partner', 'requirement'].includes(e.target?.type)) errors.push(`${at} basis is only for tariff, hs, partner and requirement entries`);
     for (const k of ['source', 'reference', 'verifiedBy']) if (placeholder(e[k])) errors.push(`${at} ${k} looks like a placeholder`);
     const t = e.target ?? {};
     switch (t.type) {
@@ -748,8 +748,22 @@ async function syncRegisters(snapshot) {
     dart[url] = { checkedAt: new Date().toISOString(), ...r };
     log(`  dart ${r.name} (${r.bizNo ?? r.corpNo}) · ${r.filing ?? ''}`);
   }
-  snapshot.registers = { fda, dart };
-  const counts = { fda: Object.keys(fda).length, fdaSpecs: Object.keys(PH_FDA).length, dart: Object.keys(dart).length, dartFilings: filings.length };
+  // Philippine listed companies: PSE EDGE company information (registered name, incorporation, address, website)
+  const pseUrls = [...new Set([...db.matchAll(/url: '(https:\/\/edge\.pse\.com\.ph\/companyInformation\/form\.do\?cmpy_id=\d+)'/g)].map((m) => m[1]))];
+  const pse = {};
+  for (const url of pseUrls) {
+    const r = await checkPse(url, get);
+    await sleep(500);
+    if (r.error) {
+      errors.push(`pse ${url}: ${r.error}${prev.pse?.[url] ? ' — kept previous' : ''}`);
+      if (prev.pse?.[url]) pse[url] = prev.pse[url];
+      continue;
+    }
+    pse[url] = { checkedAt: new Date().toISOString(), ...r };
+    log(`  pse ${r.name} · incorporated ${r.incorporated ?? '?'} · ${r.website ?? ''}`);
+  }
+  snapshot.registers = { fda, dart, pse };
+  const counts = { fda: Object.keys(fda).length, fdaSpecs: Object.keys(PH_FDA).length, dart: Object.keys(dart).length, dartFilings: filings.length, pse: Object.keys(pse).length, pseUrls: pseUrls.length };
   snapshot.sources.registers = { status: errors.length ? (counts.fda || counts.dart ? 'partial' : 'error') : 'ok', fetchedAt: new Date().toISOString(), counts, errors };
   for (const e of errors) log(`    ! ${e}`);
 }

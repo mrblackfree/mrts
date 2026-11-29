@@ -60,7 +60,7 @@ const S = {
     sectionSub: {
       overview: '현재 상태와 남은 설정을 한눈에 봅니다.',
       connect: '연결한 API와 파트너 검증이 데이터 신뢰도를 얼마나 올리는지 미리 보고, 키를 바로 입력·테스트합니다.',
-      verify: '계약 파트너가 확인해 준 값을 넣으면 검증 후 바로 반영되어 데이터 신뢰도가 오릅니다.',
+      verify: '견적서·기관 회신·공식 명단으로 확인한 값을 넣으면 검증 후 바로 반영되어 데이터 신뢰도가 오릅니다.',
       partners: '국가별 법무법인(인허가·요건 검토·계약)과 관세법인(통관·FTA·HS)을 후보부터 계약까지 관리합니다. 「계약」으로 바꾼 곳만 사이트에 표시됩니다(이름·국가·도시·웹사이트).',
       validation: '사이트에서 측정하는 가설(H3·H7·H8·H9)을 비즈니스 모델 캔버스의 기준으로 판정합니다. 익명 집계만 사용합니다.',
       ai: 'OpenAI 호환 LLM을 연결합니다. 저장 즉시 다음 요청부터 적용됩니다.',
@@ -187,7 +187,7 @@ const S = {
     sectionSub: {
       overview: 'Current state and what is left to configure.',
       connect: 'See how much each API and partner verification raises the data trust score, then enter and test keys right here.',
-      verify: 'Values confirmed by contracted partners are checked and applied right away, raising the data trust score.',
+      verify: 'Values confirmed by quotations, agency replies or official registers are checked and applied right away, raising the data trust score.',
       partners: 'Law firms (permits, requirement reviews, contracts) and customs firms (clearance, FTA, HS) per country, from candidates to contracts. Only firms set to “Contracted” appear on the site (name, country, city, website).',
       validation: 'The hypotheses the site measures (H3, H7, H8, H9), judged against the business model canvas thresholds. Aggregate counts only.',
       ai: 'Connect an OpenAI-compatible LLM. Takes effect from the next request.',

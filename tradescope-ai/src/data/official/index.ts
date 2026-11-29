@@ -103,7 +103,7 @@ interface Snapshot {
   /** legal bases re-read in their current official text (scripts/laws.mjs), by requirement id */
   laws?: Record<string, { ok: boolean; checkedAt: string; kept?: boolean; checks: LawCheckRaw[] }>;
   /** official registers (scripts/registers.mjs): Philippine FDA by partner id, DART by filing URL */
-  registers?: { fda?: Record<string, FdaRaw>; dart?: Record<string, DartRaw> };
+  registers?: { fda?: Record<string, FdaRaw>; dart?: Record<string, DartRaw>; pse?: Record<string, PseRaw> };
   /** carrier service pages re-read (scripts/schedules.mjs), by "from→to" */
   schedules?: Record<string, { checkedAt: string; url: string; transits: number[]; ok: boolean }>;
 }
@@ -139,6 +139,16 @@ interface FdaRaw {
   ltoTotal?: number;
   cpr: FdaRecord[];
   cprTotal: number;
+}
+
+interface PseRaw {
+  checkedAt: string;
+  name: string;
+  sector?: string;
+  subsector?: string;
+  incorporated?: string;
+  address?: string;
+  website?: string;
 }
 
 interface DartRaw {
@@ -186,8 +196,9 @@ export interface OverrideEntry {
   /**
    * What the check was. Left out: confirmed by an expert or partner (customs broker, law firm, forwarder…) — shown
    * as "expert-verified". 'official': read from an official published schedule or register without a professional
-   * opinion — shown as "official", never as expert-verified. Both count fully in the trust score. Tariff entries
-   * only: the validators reject it on any other target.
+   * opinion, or (requirements) an agency's written reply on how the rule applies — shown as "official", never as
+   * expert-verified. Both count fully in the trust score. Tariff, HS, partner and requirement entries only: the
+   * validators reject it on freight and price quotes.
    */
   basis?: 'official';
 }
@@ -274,7 +285,8 @@ function fdaLicence(partnerId: string): Partner['license'] | undefined {
   }
   if (cpr.length) {
     const c = cpr[0];
-    parts.push(`CPR ${c.id} ${c.product ?? ''}${c.brand && c.brand !== '--' ? ` (${c.brand})` : ''}${r.cprTotal > 1 ? ` +${r.cprTotal - 1}` : ''}`);
+    // food products carry a Certificate of Product Registration, cosmetics a product notification (CPN)
+    parts.push(`${c.kind === 'cosmetics' ? 'CPN' : 'CPR'} ${c.id} ${c.product ?? ''}${c.brand && c.brand !== '--' ? ` (${c.brand})` : ''}${r.cprTotal > 1 ? ` +${r.cprTotal - 1}` : ''}`);
   }
   return {
     text: parts.join(' · ').replace(/\s+/g, ' '),
@@ -298,10 +310,43 @@ const siteHost = (s?: string) => {
   }
 };
 
+/** "Wilcon Depot, Inc." → "WILCON DEPOT" (legal-form words and punctuation dropped) */
+const coreName = (s: string) =>
+  s
+    .toUpperCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[.,'’]/g, ' ')
+    .replace(/\b(INC|INCORPORATED|CORPORATION|CORP|CO|COMPANY|LTD|HOLDINGS)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * A listed Philippine partner as PSE EDGE's company information records it (recent sync only). It counts only when
+ * the record is the partner itself — its registered website is the partner's, or its name is — so a parent company's
+ * record (SM Prime for SMDC) does not.
+ */
+function pseCompany(pt: Partner): Partner['company'] | undefined {
+  const r = pt.registry ? SNAP.registers?.pse?.[pt.registry.url] : undefined;
+  if (!r || !autoCheckFresh(r.checkedAt)) return undefined;
+  const web = siteHost(pt.website);
+  const home = siteHost(r.website);
+  const hostMatch = !!web && !!home && (web === home || web.endsWith(`.${home}`) || home.endsWith(`.${web}`));
+  const core = coreName(r.name);
+  const nameMatch = core.length >= 4 && coreName(pt.name).includes(core);
+  if (!hostMatch && !nameMatch) return undefined;
+  return {
+    text: [r.name, r.incorporated && `incorporated ${r.incorporated}`, r.address].filter(Boolean).join(' · '),
+    source: 'PSE EDGE company information (Philippine Stock Exchange disclosures)',
+    url: pt.registry!.url,
+    checkedAt: r.checkedAt,
+    ...(web && home ? { homepageMatches: hostMatch } : {}),
+  };
+}
+
 /** The company as DART's company overview records it (recent sync only). */
 function dartCompany(pt: Partner): Partner['company'] | undefined {
   const r = pt.registry ? SNAP.registers?.dart?.[pt.registry.url] : undefined;
-  if (!r || !autoCheckFresh(r.checkedAt)) return undefined;
+  if (!r || !autoCheckFresh(r.checkedAt)) return pseCompany(pt);
   const web = siteHost(pt.website);
   const home = siteHost(r.homepage);
   const fields = [r.name, r.bizNo && `사업자등록번호 ${r.bizNo}`, r.corpNo && `법인등록번호 ${r.corpNo}`, r.ceo && `대표 ${r.ceo}`, r.founded && `설립 ${r.founded}`].filter(Boolean);
@@ -581,7 +626,7 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
         pt.license = { text: tg.license, validUntil: tg.licenseValidUntil, source: e.source, verifiedBy: e.verifiedBy, verifiedAt: e.verifiedAt, basis: e.basis === 'official' ? 'official' : 'expert' };
     } else if (tg.type === 'requirement') {
       const r = p.requirements.find((x) => x.id === tg.id);
-      if (r) r.reviewed = { source: e.source, reference: e.reference, verifiedBy: e.verifiedBy, verifiedAt: e.verifiedAt };
+      if (r) r.reviewed = { source: e.source, reference: e.reference, verifiedBy: e.verifiedBy, verifiedAt: e.verifiedAt, basis: e.basis === 'official' ? 'official' : 'expert' };
     } else if (tg.type === 'logistics') {
       const l = p.logistics[tg.index];
       if (l) {
@@ -708,7 +753,8 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
       key: `req:${r.id}`,
       category: 'requirements',
       label: r.title,
-      level: r.reviewed ? 'verified' : inForce ? 'official' : lb && !broken ? 'crosscheck' : 'seed',
+      // an agency's written reply on how the rule applies is official; a lawyer's or broker's review is verified
+      level: r.reviewed ? (r.reviewed.basis === 'official' ? 'official' : 'verified') : inForce ? 'official' : lb && !broken ? 'crosscheck' : 'seed',
       source: r.reviewed ? `${r.reviewed.source} · ${r.reviewed.verifiedBy}` : inForce ? `국가법령정보센터 현행 법령 자동 대조 · ${lc!.versions.join(' · ')}` : lb ? lb.source : undefined,
       checkedAt: r.reviewed?.verifiedAt ?? lc?.checkedAt ?? lb?.checkedAt ?? r.linkCheck?.checkedAt,
       detail,
@@ -749,8 +795,12 @@ export function applyOfficialLayer(seed: TradeProduct): TradeProduct {
         ? b(lic.text, lic.text)
         : co
           ? b(
-              `DART 기업개황(공식 등록 정보, 매주 자동 조회): ${co.text}${home.ko} · 식품을 직접 수입하면 수입식품 영업등록은 별도 확인`,
-              `DART company overview (official registration, looked up weekly): ${co.text}${home.en} · if the company imports food itself, its import business registration is a separate check`,
+              co.source.startsWith('DART')
+                ? `DART 기업개황(공식 등록 정보, 매주 자동 조회): ${co.text}${home.ko} · 식품을 직접 수입하면 수입식품 영업등록은 별도 확인`
+                : `PSE EDGE 회사정보(필리핀 증권거래소 공시, 매주 자동 조회): ${co.text}${home.ko} · 품목별 인허가는 별도 확인`,
+              co.source.startsWith('DART')
+                ? `DART company overview (official registration, looked up weekly): ${co.text}${home.en} · if the company imports food itself, its import business registration is a separate check`
+                : `PSE EDGE company information (Philippine Stock Exchange disclosures, looked up weekly): ${co.text}${home.en} · product licences are a separate check`,
             )
         : regOk
           ? b(

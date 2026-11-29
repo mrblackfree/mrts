@@ -13,11 +13,36 @@ const TYPES: TargetType[] = ['tariff', 'hs', 'partner', 'requirement', 'logistic
 const TYPE_LABEL: Record<TargetType, { ko: string; en: string; hint: { ko: string; en: string } }> = {
   tariff: { ko: '세율·원산지기준', en: 'Tariff & ROO', hint: { ko: 'UNI-PASS 세율정보 / FTA 포털 / PH Tariff Finder 조회 결과', en: 'UNI-PASS / FTA portal / PH Tariff Finder lookup' } },
   hs: { ko: 'HS 사전심사', en: 'HS ruling', hint: { ko: '관세청 품목분류 사전심사 결정서 / BOC Advance Ruling', en: 'KCS advance ruling / BOC advance ruling' } },
-  partner: { ko: '기업 인허가', en: 'Company licence', hint: { ko: 'FDA PH verification 포털·SEC·DTI / 국세청·DART 조회', en: 'FDA PH verification / SEC / DTI / NTS / DART' } },
-  requirement: { ko: '규정 원문 검수', en: 'Regulation review', hint: { ko: '식약처 고시 / FDA Circular 원문 대조', en: 'MFDS notice / FDA circular compared' } },
-  logistics: { ko: '운임 견적', en: 'Freight quote', hint: { ko: '포워더 견적서 (유효기간 입력)', en: 'Forwarder quotation (set validUntil)' } },
-  pricing: { ko: '단가·MOQ', en: 'Price & MOQ', hint: { ko: '공급사 견적서 / 계약서', en: 'Supplier quotation / contract' } },
+  partner: {
+    ko: '기업 인허가',
+    en: 'Company licence',
+    hint: { ko: 'FDA PH verification 포털·SEC·PSE EDGE / DART에서 직접 조회했으면 「공식 자료」 — 계약 불필요', en: 'Looked up yourself on the FDA PH portal, SEC, PSE EDGE or DART → “official source” — no contract needed' },
+  },
+  requirement: {
+    ko: '요건 확인',
+    en: 'Requirement check',
+    hint: {
+      ko: '기관의 서면 회신(FDA PH 문의 답변·BOC 사전판정·식약처 질의 회신·국민신문고 처리번호)은 「공식 자료」, 변호사·관세사 검토는 「전문가 확인」',
+      en: 'An agency’s written reply (PH FDA answer, BOC advance ruling, MFDS reply, ePeople case no.) → “official source”; a lawyer’s or broker’s review → “expert”',
+    },
+  },
+  logistics: {
+    ko: '운임 견적',
+    en: 'Freight quote',
+    hint: {
+      ko: '선사·디지털 포워더 온라인 즉시 견적(Maersk Spot·HMM·ONE·CMA CGM SpotOn·첼로스퀘어 등, 무료 가입·계약 불필요) 또는 포워더 견적서 — 견적 번호와 유효기간 입력',
+      en: 'Online instant quotes from carriers or digital forwarders (Maersk Spot, HMM, ONE, CMA CGM SpotOn, Cello Square…; free sign-up, no contract) or a forwarder’s quotation — enter its number and validity',
+    },
+  },
+  pricing: {
+    ko: '단가·MOQ',
+    en: 'Price & MOQ',
+    hint: { ko: '공급사 견적서(PI) — 「견적·확인 요청서」로 요청한 회신이면 충분, 계약 불필요', en: 'A supplier’s quotation (PI) — a reply to the request builder’s email is enough, no contract' },
+  },
 };
+
+/** Target types that may be marked as read from an official source or an agency's written reply (see validate-entry). */
+const BASIS_TYPES: TargetType[] = ['tariff', 'hs', 'partner', 'requirement'];
 
 /** Same placeholder rule as `npm run data:validate`. */
 const PLACEHOLDER = /(O{3}|_{3,}|0000호|\bTEST\b)/;
@@ -115,6 +140,7 @@ export default function OverrideHelper({
       verifiedBy: f.verifiedBy ?? '',
       verifiedAt: f.verifiedAt ?? '',
       ...(f.validUntil ? { validUntil: f.validUntil } : {}),
+      ...(f.basis === 'official' && BASIS_TYPES.includes(type) ? { basis: 'official' } : {}),
     };
     return { entry: JSON.stringify(e, null, 2), missing: need, invalid: bad };
   }, [f, type, productId, product, today]);
@@ -155,6 +181,15 @@ export default function OverrideHelper({
           ))}
         </div>
         <p className="col-span-2 -mt-1 text-[11px] text-slate-400">{TYPE_LABEL[type].hint[lang]}</p>
+        {BASIS_TYPES.includes(type) && (
+          <label className="col-span-2">
+            <span className={label}>{lang === 'ko' ? '확인 방식' : 'How it was confirmed'}</span>
+            <select className={input} value={f.basis ?? ''} onChange={(e) => set('basis', e.target.value)}>
+              <option value="">{lang === 'ko' ? '전문가·거래처 확인 (관세사·변호사·거래처)' : 'Expert or partner (broker, lawyer, the company)'}</option>
+              <option value="official">{lang === 'ko' ? '공식 자료·기관 회신 (직접 조회한 공식 명단·고시, 기관의 서면 답변)' : 'Official source or agency reply (register or notice read yourself, an agency’s written answer)'}</option>
+            </select>
+          </label>
+        )}
 
         {type === 'tariff' && (
           <>

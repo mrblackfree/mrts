@@ -129,6 +129,32 @@ export function parseDartCompany(html) {
   return out.name && (out.bizNo || out.corpNo) ? out : null;
 }
 
+/**
+ * PSE EDGE company information (/companyInformation/form.do?cmpy_id=…), the Philippine Stock Exchange's disclosure
+ * system: registered name, sector, incorporation date, address, website. null when the page is not one.
+ */
+export function parsePseCompany(html) {
+  const name = htmlText(/<div class="compInfo">\s*<p[^>]*>([\s\S]*?)<\/p>/i.exec(String(html))?.[1] ?? '');
+  const out = { name };
+  const fields = { Sector: 'sector', Subsector: 'subsector', 'Incorporation Date': 'incorporated', 'Business Address': 'address', Website: 'website' };
+  for (const m of String(html).matchAll(/<th[^>]*>([\s\S]*?)<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>/g)) {
+    const key = fields[htmlText(m[1])];
+    const value = htmlText(m[2]);
+    if (key && value) out[key] = value;
+  }
+  if (out.incorporated) {
+    const d = new Date(`${out.incorporated} UTC`);
+    if (!Number.isNaN(d.getTime())) out.incorporated = d.toISOString().slice(0, 10);
+  }
+  return name && (out.incorporated || out.address) ? out : null;
+}
+
+export async function checkPse(url, get) {
+  const page = await get(url, {});
+  const company = page.status === 200 ? parsePseCompany(page.text) : null;
+  return company ?? { error: `HTTP ${page.status || page.error || '?'}${page.status === 200 ? ' (not a company page)' : ''}` };
+}
+
 /** Bare host of a website or DART homepage ("http://www.kurly.com" and "www.kurly.com" → "kurly.com"). */
 export function siteHost(s) {
   const t = String(s ?? '').trim();

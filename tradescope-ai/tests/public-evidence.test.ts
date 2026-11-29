@@ -31,6 +31,9 @@ if (answeredRegistry) {
   const probe = structuredClone(base);
   const pt = probe.partners.find((x) => x.id === answeredRegistry.id)!;
   pt.website = 'https://no-answer.invalid/';
+  // a name the PSE / DART record does not carry, so only the page answering is left as evidence
+  pt.name = 'Probe Trading';
+  delete pt.company;
   delete pt.license;
   const item = applyOfficialLayer(probe).verification!.items.find((i) => i.key === `partner:${pt.id}`)!;
   ok('registry answered, site silent → cross-check', item.level === 'crosscheck', item);
@@ -65,6 +68,13 @@ if (dartPartner) {
   const lvl = applyOfficialLayer(probe).verification!.items.find((i) => i.key === `partner:${pt.id}`)!.level;
   ok('no company overview for that filing → not official', lvl !== 'official', lvl);
 }
+
+// PSE EDGE: a listed Philippine partner whose record is the partner itself (website or name) is official; a parent
+// company's record (SM Prime for SMDC) is not
+const pseOwn = partners.find((x) => x.registry?.url.includes('edge.pse.com.ph') && x.company);
+ok('a listed Philippine partner is confirmed on PSE EDGE', !!pseOwn && /PSE EDGE/.test(pseOwn.company!.source), pseOwn?.company);
+const smdc = partners.find((x) => x.id === 'smdc');
+if (smdc) ok("SMDC is not confirmed by its parent company's PSE record", !smdc.company);
 
 // Philippine FDA: a partner listed with a valid licence is official, with the licence number
 const fdaPartner = partners.find((x) => PH_FDA[x.id] && x.license?.auto);

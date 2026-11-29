@@ -52,7 +52,9 @@ export const PH_FDA: Record<string, PhFdaSpec> = {
   'metro-retail': { query: 'Metro Retail', names: ['METRO RETAIL STORES GROUP INC'] },
   puregold: PUREGOLD,
   // K-beauty — PH buyers: only a cosmetics licence counts (a food LTO says nothing about selling cosmetics)
-  'watsons-ph': { query: 'Watsons Personal Care', names: ['WATSONS PERSONAL CARE STORES (PHILIPPINES) INC'], licences: ['cosmetics'] },
+  // no cosmetics LTO is listed under this name, but Watsons files cosmetic product notifications (CPN) in its own name,
+  // which only a licensed cosmetics importer/distributor can do — those count
+  'watsons-ph': { query: 'Watsons', names: ['WATSONS PERSONAL CARE STORES (PHILIPPINES) INC'], licences: ['cosmetics'], products: '.' },
   'robinsons-retail': { ...ROBINSONS, licences: ['cosmetics'] },
   // instant ramen — PH buyers
   'puregold-ramen': PUREGOLD,

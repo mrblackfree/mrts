@@ -67,6 +67,13 @@ ok(
 const { p: p0, r: r0 } = withBasis[0];
 applyRuntimeOverrides([{ productId: p0.id, target: { type: 'requirement', id: r0.id }, source: 'Law firm memo', reference: 'Memo 1', verifiedBy: 'Counsel', verifiedAt: today }]);
 ok("a lawyer's review raises it to verified", getProduct(p0.id)!.verification!.items.find((i) => i.key === `req:${r0.id}`)!.level === 'verified');
+// an agency's written reply on how the rule applies is official (not "expert-verified")
+applyRuntimeOverrides([{ productId: p0.id, target: { type: 'requirement', id: r0.id }, source: 'PH FDA written reply', reference: 'FDA-REPLY-2026-1130', verifiedBy: 'FDA Center for Food Regulation', verifiedAt: today, basis: 'official' }]);
+ok("an agency's written reply raises it to official", getProduct(p0.id)!.verification!.items.find((i) => i.key === `req:${r0.id}`)!.level === 'official');
+const { validateEntry } = await import('@/data/official/validate-entry');
+const base = { productId: p0.id, source: 'Agency reply', reference: 'R-1', verifiedBy: 'Agency', verifiedAt: today, basis: 'official' };
+ok('requirement entries accept basis "official"', validateEntry({ ...base, target: { type: 'requirement', id: r0.id } }, PRODUCTS).ok);
+ok('freight quotes do not (a quote is an offer, not an official record)', !validateEntry({ ...base, target: { type: 'logistics', index: 0, cost: [500, 900] } }, PRODUCTS).ok);
 applyRuntimeOverrides([]);
 ok('back to its automatic level once the review is gone', getProduct(p0.id)!.verification!.items.find((i) => i.key === `req:${r0.id}`)!.level === expected(r0));
 

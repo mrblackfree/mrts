@@ -18,7 +18,7 @@ type Saved = { id: string; savedAt: string; entry: OverrideEntry };
 const T = {
   ko: {
     score: '현재 데이터 신뢰도',
-    how: '관세법인·법무법인·포워더가 확인해 준 값을 입력하세요. 서버가 품목 데이터와 대조해 검증한 뒤 저장하고, 사이트의 분석·신뢰도에 바로 반영합니다. 근거(문서번호·URL)와 확인자, 확인일은 필수입니다.',
+    how: '견적서(선사 온라인 견적·공급사 PI), 기관의 서면 회신, 직접 조회한 공식 명단 등 확인한 값을 입력하세요. 계약은 필요 없습니다. 서버가 품목 데이터와 대조해 검증한 뒤 저장하고, 사이트의 분석·신뢰도에 바로 반영합니다. 근거(문서번호·URL)와 확인자, 확인일은 필수입니다.',
     saved: '저장된 검증값',
     none: '아직 저장한 검증값이 없습니다.',
     remove: '삭제',
@@ -29,7 +29,7 @@ const T = {
   },
   en: {
     score: 'Data trust now',
-    how: 'Enter values a contracted customs firm, law firm or forwarder has confirmed. The server checks them against the product data, saves them and applies them to the site’s analysis and trust score right away. A source (document no. / URL), verifier and date are required.',
+    how: 'Enter values you have confirmed — a quotation (a carrier’s online quote, a supplier’s PI), an agency’s written reply, an official register you looked up. No contract is needed. The server checks them against the product data, saves them and applies them to the site’s analysis and trust score right away. A source (document no. / URL), verifier and date are required.',
     saved: 'Saved verified values',
     none: 'No verified values saved yet.',
     remove: 'Remove',
