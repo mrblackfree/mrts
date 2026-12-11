@@ -153,6 +153,7 @@ function superviseTunnel(cfg, log) {
   const sshExe = process.platform === 'win32' ? 'C:\\Windows\\System32\\OpenSSH\\ssh.exe' : 'ssh';
   let failures = 0;
   let downSince = 0;
+  let staleCleared = false;
   const start = () => {
     const began = Date.now();
     const child = spawn(sshExe, args, { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });
@@ -163,6 +164,7 @@ function superviseTunnel(cfg, log) {
       if (failures) log(`tunnel: up again after ${failures} failed tries over ${Math.round((Date.now() - downSince) / 60_000)} min`);
       else log('tunnel: up');
       failures = 0;
+      staleCleared = false;
     }, TUNNEL_STABLE_MS);
     child.on('exit', (code) => {
       clearTimeout(stableTimer);
@@ -176,6 +178,20 @@ function superviseTunnel(cfg, log) {
       }
       if (!failures) downSince = Date.now();
       failures += 1;
+      // A tunnel that died without a clean close leaves its socket file on the server, and sshd
+      // will not bind over it (StreamLocalBindUnlink is a server-side setting). Remove it once
+      // per failure streak and try again shortly instead of backing off for hours.
+      if (/remote port forwarding failed/i.test(why) && !staleCleared) {
+        staleCleared = true;
+        log('tunnel: removing stale socket on the server');
+        const rm = spawn(sshExe, [
+          '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=15',
+          '-i', s.key, '-p', String(s.port ?? 22), s.host, `rm -f -- '${s.socket.replace(/'/g, '')}'`,
+        ], { stdio: 'ignore', windowsHide: true });
+        rm.on('exit', () => setTimeout(start, 5_000));
+        rm.on('error', () => setTimeout(start, retryDelay(failures)));
+        return;
+      }
       const delay = retryDelay(failures);
       log(`tunnel: failed (${why}); next try in ${Math.round(delay / 1000)} s`);
       setTimeout(start, delay);
